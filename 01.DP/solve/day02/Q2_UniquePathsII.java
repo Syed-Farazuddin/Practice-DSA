@@ -1,0 +1,67 @@
+package solve.day02;
+
+import common.*;
+import java.util.*;
+
+import static common.Check.*;
+
+/*
+ * Day 2 · Q2 · Unique Paths II · Medium
+ * https://leetcode.com/problems/unique-paths-ii/
+ *
+ * Same as Unique Paths, but grid[i][j] == 1 is an obstacle the robot can't step on.
+ *
+ * Solve it 4 times, one method per step: recursion → memoization → tabulation → space optimized.
+ * Each step has its own tests below. See ../../study/02-recursion-to-space-optimized.md.
+ *
+ * Hint (only after 25 min stuck): An obstacle cell has 0 ways.
+ */
+public class Q2_UniquePathsII {
+
+    // Step 1 · Recursion: Brute force. Write the base case first, then try every choice.
+    public int uniquePathsWithObstaclesRecursive(int[][] grid) {
+        // TODO
+        return 0;
+    }
+
+    // Step 2 · Memoization (top-down): Same recursion + a dp array (or map) so each state is solved once.
+    public int uniquePathsWithObstaclesMemo(int[][] grid) {
+        // TODO
+        return 0;
+    }
+
+    // Step 3 · Tabulation (bottom-up): Loops instead of recursion. Base cases become the starting values.
+    public int uniquePathsWithObstaclesTabulation(int[][] grid) {
+        // TODO
+        return 0;
+    }
+
+    // Step 4 · Space optimization: Keep only what the next step needs: two variables or the previous row.
+    public int uniquePathsWithObstaclesSpaceOptimized(int[][] grid) {
+        // TODO
+        return 0;
+    }
+
+    // ---------------------------------------------------------- tests: click the green ▶ next to main
+
+    public static void main(String[] args) {
+        var s = new Q2_UniquePathsII();
+        System.out.println("\n— Step 1 · Recursion —");
+        check(() -> s.uniquePathsWithObstaclesRecursive(new int[][] {{0, 0, 0}, {0, 1, 0}, {0, 0, 0}}), 2, "obstacle in the middle");
+        check(() -> s.uniquePathsWithObstaclesRecursive(new int[][] {{0, 1}, {0, 0}}), 1, "2 x 2");
+        check(() -> s.uniquePathsWithObstaclesRecursive(new int[][] {{1}}), 0, "start is blocked");
+        System.out.println("\n— Step 2 · Memoization (top-down) —");
+        check(() -> s.uniquePathsWithObstaclesMemo(new int[][] {{0, 0, 0}, {0, 1, 0}, {0, 0, 0}}), 2, "obstacle in the middle");
+        check(() -> s.uniquePathsWithObstaclesMemo(new int[][] {{0, 1}, {0, 0}}), 1, "2 x 2");
+        check(() -> s.uniquePathsWithObstaclesMemo(new int[][] {{1}}), 0, "start is blocked");
+        System.out.println("\n— Step 3 · Tabulation (bottom-up) —");
+        check(() -> s.uniquePathsWithObstaclesTabulation(new int[][] {{0, 0, 0}, {0, 1, 0}, {0, 0, 0}}), 2, "obstacle in the middle");
+        check(() -> s.uniquePathsWithObstaclesTabulation(new int[][] {{0, 1}, {0, 0}}), 1, "2 x 2");
+        check(() -> s.uniquePathsWithObstaclesTabulation(new int[][] {{1}}), 0, "start is blocked");
+        System.out.println("\n— Step 4 · Space optimization —");
+        check(() -> s.uniquePathsWithObstaclesSpaceOptimized(new int[][] {{0, 0, 0}, {0, 1, 0}, {0, 0, 0}}), 2, "obstacle in the middle");
+        check(() -> s.uniquePathsWithObstaclesSpaceOptimized(new int[][] {{0, 1}, {0, 0}}), 1, "2 x 2");
+        check(() -> s.uniquePathsWithObstaclesSpaceOptimized(new int[][] {{1}}), 0, "start is blocked");
+        summary();
+    }
+}

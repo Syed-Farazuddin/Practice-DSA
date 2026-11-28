@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>dev.dsa</groupId>
+    <artifactId>dsa-practice</artifactId>
+    <version>1.0-SNAPSHOT</version>
+
+    <!--
+      Every topic folder is a source root, so IntelliJ can run any question file directly.
+      Packages inside a topic: solve.dayNN and good_to_practice. Shared helpers live in lib/common.
+    -->
+    <properties>
+        <maven.compiler.release>25</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <build>
+        <sourceDirectory>lib</sourceDirectory>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
+            </plugin>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>build-helper-maven-plugin</artifactId>
+                <version>3.6.0</version>
+                <executions>
+                    <execution>
+                        <id>topic-folders</id>
+                        <phase>generate-sources</phase>
+                        <goals>
+                            <goal>add-source</goal>
+                        </goals>
+                        <configuration>
+                            <sources>
+                                <source>01.DP</source>
+                                <source>02.Graphs</source>
+                                <source>03.Backtracking</source>
+                                <source>04.Trees</source>
+                                <source>05.Heaps-Intervals</source>
+                                <source>06.Binary-Search</source>
+                                <source>07.Stack</source>
+                                <source>08.Linked-List</source>
+                                <source>09.Sliding-Window-Two-Pointers</source>
+                                <source>10.Arrays-Hashing</source>
+                            </sources>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>
