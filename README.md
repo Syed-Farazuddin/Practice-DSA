@@ -172,3 +172,4 @@ java -cp target/classes good_to_practice.MatrixChainMultiplication   # a good_to
 - **Boss fights:** each topic's last question is its boss. Beat it without the hint for bonus pride.
 - **Teach it:** after each topic, explain one study note out loud as if to a junior. If you get stuck, that's your gap.
 # Practice-DSA git init git add README.md git commit -m first commit git branch -M main git remote add origin https://github.com/Syed-Farazuddin/Practice-DSA.git git push -u origin main
+# Practice-DSA
