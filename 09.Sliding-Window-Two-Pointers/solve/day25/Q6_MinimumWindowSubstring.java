@@ -11,6 +11,21 @@ import static common.Check.*;
  *
  * Return the smallest substring of s containing every character of t (with multiplicity), or "".
  *
+ * Example 1:
+ *   Input:  s = "ADOBECODEBANC", t = "ABC"
+ *   Output: "BANC"
+ *   Why:    "BANC" is the shortest window holding A, B and C.
+ *
+ * Example 2:
+ *   Input:  s = "a", t = "aa"
+ *   Output: ""
+ *   Why:    t needs two a's; s has one.
+ *
+ * Constraints:
+ *   - 1 <= s.length, t.length <= 10^5
+ *   - s and t have English letters
+ *   - the answer is unique
+ *
  * Hint (only after 25 min stuck): Count what t needs; expand until satisfied, then shrink while
  * still satisfied, recording the best.
  */
@@ -28,6 +43,16 @@ public class Q6_MinimumWindowSubstring {
         check(() -> s.minWindow("ADOBECODEBANC", "ABC"), "BANC", "example 1");
         check(() -> s.minWindow("a", "a"), "a", "example 2");
         check(() -> s.minWindow("a", "aa"), "", "not enough a's");
+        check(() -> s.minWindow("a", "b"), "", "letter missing");
+        check(() -> s.minWindow("ab", "b"), "b", "single letter at the end");
+        check(() -> s.minWindow("ab", "a"), "a", "single letter at the start");
+        check(() -> s.minWindow("abc", "abc"), "abc", "the whole string");
+        check(() -> s.minWindow("aaflslflsldkalskaaa", "aaa"), "aaa", "multiplicity matters");
+        check(() -> s.minWindow("cabwefgewcwaefgcf", "cae"), "cwae", "cabwefgewcwaefgcf / cae");
+        check(() -> s.minWindow("bba", "ab"), "ba", "bba / ab");
+        check(() -> s.minWindow("aA", "aA"), "aA", "case sensitive");
+        check(() -> s.minWindow("AAAAAAAAAAB", "AB"), "AB", "window at the very end");
+        check(() -> s.minWindow("c".repeat(50000) + "ab" + "c".repeat(49998), "ab"), "ab", "100000 characters, answer is 'ab'");
         summary();
     }
 }

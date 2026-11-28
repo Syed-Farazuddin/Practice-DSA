@@ -11,6 +11,20 @@ import static common.Check.*;
  *
  * Return the length of the longest substring with no repeated characters.
  *
+ * Example 1:
+ *   Input:  s = "abcabcbb"
+ *   Output: 3
+ *   Why:    "abc" is the longest without a repeat.
+ *
+ * Example 2:
+ *   Input:  s = "pwwkew"
+ *   Output: 3
+ *   Why:    "wke". Note "pwke" is a subsequence, not a substring.
+ *
+ * Constraints:
+ *   - 0 <= s.length <= 5 * 10^4
+ *   - s has English letters, digits, symbols and spaces
+ *
  * Hint (only after 25 min stuck): Variable window: expand right; while the new char is a
  * duplicate, shrink from the left.
  */
@@ -29,6 +43,16 @@ public class Q4_LongestSubstringWithoutRepeatingCharacters {
         check(() -> s.lengthOfLongestSubstring("bbbbb"), 1, "b");
         check(() -> s.lengthOfLongestSubstring("pwwkew"), 3, "wke");
         check(() -> s.lengthOfLongestSubstring(""), 0, "empty");
+        check(() -> s.lengthOfLongestSubstring(" "), 1, "single space");
+        check(() -> s.lengthOfLongestSubstring("a"), 1, "single letter");
+        check(() -> s.lengthOfLongestSubstring("au"), 2, "two different letters");
+        check(() -> s.lengthOfLongestSubstring("dvdf"), 3, "dvdf → 3 (do not jump the left side too far)");
+        check(() -> s.lengthOfLongestSubstring("abba"), 2, "abba → 2 (left side must never move backwards)");
+        check(() -> s.lengthOfLongestSubstring("tmmzuxt"), 5, "tmmzuxt → 5");
+        check(() -> s.lengthOfLongestSubstring("abcdefghijklmnopqrstuvwxyz"), 26, "all distinct");
+        check(() -> s.lengthOfLongestSubstring("a b c a"), 3, "spaces count as characters");
+        check(() -> s.lengthOfLongestSubstring("!@#$%^&*()!"), 10, "symbols");
+        check(() -> s.lengthOfLongestSubstring("abcdefghij".repeat(5000)), 10, "50000 characters, period 10");
         summary();
     }
 }

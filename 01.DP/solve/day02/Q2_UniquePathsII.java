@@ -11,6 +11,15 @@ import static common.Check.*;
  *
  * Same as Unique Paths, but grid[i][j] == 1 is an obstacle the robot can't step on.
  *
+ * Example 1:
+ *   Input:  grid = [[0,0,0],[0,1,0],[0,0,0]]
+ *   Output: 2
+ *   Why:    Only the two paths around the edge avoid the 1.
+ *
+ * Constraints:
+ *   - 1 <= m, n <= 100
+ *   - grid[i][j] is 0 or 1
+ *
  * Solve it 4 times, one method per step: recursion → memoization → tabulation → space optimized.
  * Each step has its own tests below. See ../../study/02-recursion-to-space-optimized.md.
  *
@@ -47,21 +56,75 @@ public class Q2_UniquePathsII {
     public static void main(String[] args) {
         var s = new Q2_UniquePathsII();
         System.out.println("\n— Step 1 · Recursion —");
-        check(() -> s.uniquePathsWithObstaclesRecursive(new int[][] {{0, 0, 0}, {0, 1, 0}, {0, 0, 0}}), 2, "obstacle in the middle");
+        check(() -> s.uniquePathsWithObstaclesRecursive(new int[][] {{0, 0, 0}, {0, 1, 0}, {0, 0, 0}}),
+                2, "obstacle in the middle");
         check(() -> s.uniquePathsWithObstaclesRecursive(new int[][] {{0, 1}, {0, 0}}), 1, "2 x 2");
         check(() -> s.uniquePathsWithObstaclesRecursive(new int[][] {{1}}), 0, "start is blocked");
+        check(() -> s.uniquePathsWithObstaclesRecursive(new int[][] {{0}}), 1, "1 x 1 open cell");
+        check(() -> s.uniquePathsWithObstaclesRecursive(new int[][] {{0, 0}, {0, 1}}), 0, "goal is blocked");
+        check(() -> s.uniquePathsWithObstaclesRecursive(new int[][] {{1, 0}, {0, 0}}), 0, "start blocked in a bigger grid");
+        check(() -> s.uniquePathsWithObstaclesRecursive(new int[][] {{0, 0, 0, 0}}), 1, "single row, no obstacle");
+        check(() -> s.uniquePathsWithObstaclesRecursive(new int[][] {{0, 1, 0, 0}}), 0, "single row with an obstacle");
+        check(() -> s.uniquePathsWithObstaclesRecursive(new int[][] {{0}, {0}, {1}, {0}}), 0, "single column with an obstacle");
+        check(() -> s.uniquePathsWithObstaclesRecursive(new int[][] {{0, 1}, {1, 0}}), 0, "both routes blocked");
+        check(() -> s.uniquePathsWithObstaclesRecursive(new int[][] {{0, 0, 0}, {1, 1, 0}, {0, 0, 0}}),
+                1, "wall forces the path right");
+        check(() -> s.uniquePathsWithObstaclesRecursive(new int[][] {{0, 0, 0, 0}, {0, 1, 0, 0}, {0, 0, 0, 1}, {1, 0, 0, 0}}),
+                3, "4 x 4 scattered obstacles");
         System.out.println("\n— Step 2 · Memoization (top-down) —");
         check(() -> s.uniquePathsWithObstaclesMemo(new int[][] {{0, 0, 0}, {0, 1, 0}, {0, 0, 0}}), 2, "obstacle in the middle");
         check(() -> s.uniquePathsWithObstaclesMemo(new int[][] {{0, 1}, {0, 0}}), 1, "2 x 2");
         check(() -> s.uniquePathsWithObstaclesMemo(new int[][] {{1}}), 0, "start is blocked");
+        check(() -> s.uniquePathsWithObstaclesMemo(new int[][] {{0}}), 1, "1 x 1 open cell");
+        check(() -> s.uniquePathsWithObstaclesMemo(new int[][] {{0, 0}, {0, 1}}), 0, "goal is blocked");
+        check(() -> s.uniquePathsWithObstaclesMemo(new int[][] {{1, 0}, {0, 0}}), 0, "start blocked in a bigger grid");
+        check(() -> s.uniquePathsWithObstaclesMemo(new int[][] {{0, 0, 0, 0}}), 1, "single row, no obstacle");
+        check(() -> s.uniquePathsWithObstaclesMemo(new int[][] {{0, 1, 0, 0}}), 0, "single row with an obstacle");
+        check(() -> s.uniquePathsWithObstaclesMemo(new int[][] {{0}, {0}, {1}, {0}}), 0, "single column with an obstacle");
+        check(() -> s.uniquePathsWithObstaclesMemo(new int[][] {{0, 1}, {1, 0}}), 0, "both routes blocked");
+        check(() -> s.uniquePathsWithObstaclesMemo(new int[][] {{0, 0, 0}, {1, 1, 0}, {0, 0, 0}}),
+                1, "wall forces the path right");
+        check(() -> s.uniquePathsWithObstaclesMemo(new int[][] {{0, 0, 0, 0}, {0, 1, 0, 0}, {0, 0, 0, 1}, {1, 0, 0, 0}}),
+                3, "4 x 4 scattered obstacles");
+        check(() -> s.uniquePathsWithObstaclesMemo(new int[][] {{0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}),
+                705432, "12 x 12 no obstacles");
         System.out.println("\n— Step 3 · Tabulation (bottom-up) —");
-        check(() -> s.uniquePathsWithObstaclesTabulation(new int[][] {{0, 0, 0}, {0, 1, 0}, {0, 0, 0}}), 2, "obstacle in the middle");
+        check(() -> s.uniquePathsWithObstaclesTabulation(new int[][] {{0, 0, 0}, {0, 1, 0}, {0, 0, 0}}),
+                2, "obstacle in the middle");
         check(() -> s.uniquePathsWithObstaclesTabulation(new int[][] {{0, 1}, {0, 0}}), 1, "2 x 2");
         check(() -> s.uniquePathsWithObstaclesTabulation(new int[][] {{1}}), 0, "start is blocked");
+        check(() -> s.uniquePathsWithObstaclesTabulation(new int[][] {{0}}), 1, "1 x 1 open cell");
+        check(() -> s.uniquePathsWithObstaclesTabulation(new int[][] {{0, 0}, {0, 1}}), 0, "goal is blocked");
+        check(() -> s.uniquePathsWithObstaclesTabulation(new int[][] {{1, 0}, {0, 0}}), 0, "start blocked in a bigger grid");
+        check(() -> s.uniquePathsWithObstaclesTabulation(new int[][] {{0, 0, 0, 0}}), 1, "single row, no obstacle");
+        check(() -> s.uniquePathsWithObstaclesTabulation(new int[][] {{0, 1, 0, 0}}), 0, "single row with an obstacle");
+        check(() -> s.uniquePathsWithObstaclesTabulation(new int[][] {{0}, {0}, {1}, {0}}), 0, "single column with an obstacle");
+        check(() -> s.uniquePathsWithObstaclesTabulation(new int[][] {{0, 1}, {1, 0}}), 0, "both routes blocked");
+        check(() -> s.uniquePathsWithObstaclesTabulation(new int[][] {{0, 0, 0}, {1, 1, 0}, {0, 0, 0}}),
+                1, "wall forces the path right");
+        check(() -> s.uniquePathsWithObstaclesTabulation(new int[][] {{0, 0, 0, 0}, {0, 1, 0, 0}, {0, 0, 0, 1}, {1, 0, 0, 0}}),
+                3, "4 x 4 scattered obstacles");
+        check(() -> s.uniquePathsWithObstaclesTabulation(new int[][] {{0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}),
+                705432, "12 x 12 no obstacles");
         System.out.println("\n— Step 4 · Space optimization —");
-        check(() -> s.uniquePathsWithObstaclesSpaceOptimized(new int[][] {{0, 0, 0}, {0, 1, 0}, {0, 0, 0}}), 2, "obstacle in the middle");
+        check(() -> s.uniquePathsWithObstaclesSpaceOptimized(new int[][] {{0, 0, 0}, {0, 1, 0}, {0, 0, 0}}),
+                2, "obstacle in the middle");
         check(() -> s.uniquePathsWithObstaclesSpaceOptimized(new int[][] {{0, 1}, {0, 0}}), 1, "2 x 2");
         check(() -> s.uniquePathsWithObstaclesSpaceOptimized(new int[][] {{1}}), 0, "start is blocked");
+        check(() -> s.uniquePathsWithObstaclesSpaceOptimized(new int[][] {{0}}), 1, "1 x 1 open cell");
+        check(() -> s.uniquePathsWithObstaclesSpaceOptimized(new int[][] {{0, 0}, {0, 1}}), 0, "goal is blocked");
+        check(() -> s.uniquePathsWithObstaclesSpaceOptimized(new int[][] {{1, 0}, {0, 0}}), 0, "start blocked in a bigger grid");
+        check(() -> s.uniquePathsWithObstaclesSpaceOptimized(new int[][] {{0, 0, 0, 0}}), 1, "single row, no obstacle");
+        check(() -> s.uniquePathsWithObstaclesSpaceOptimized(new int[][] {{0, 1, 0, 0}}), 0, "single row with an obstacle");
+        check(() -> s.uniquePathsWithObstaclesSpaceOptimized(new int[][] {{0}, {0}, {1}, {0}}),
+                0, "single column with an obstacle");
+        check(() -> s.uniquePathsWithObstaclesSpaceOptimized(new int[][] {{0, 1}, {1, 0}}), 0, "both routes blocked");
+        check(() -> s.uniquePathsWithObstaclesSpaceOptimized(new int[][] {{0, 0, 0}, {1, 1, 0}, {0, 0, 0}}),
+                1, "wall forces the path right");
+        check(() -> s.uniquePathsWithObstaclesSpaceOptimized(new int[][] {{0, 0, 0, 0}, {0, 1, 0, 0}, {0, 0, 0, 1}, {1, 0, 0, 0}}),
+                3, "4 x 4 scattered obstacles");
+        check(() -> s.uniquePathsWithObstaclesSpaceOptimized(new int[][] {{0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}),
+                705432, "12 x 12 no obstacles");
         summary();
     }
 }

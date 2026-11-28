@@ -11,6 +11,27 @@ import static common.Check.*;
  *
  * Return a deep copy of a connected undirected graph, given one of its nodes.
  *
+ * Example 1:
+ *   Input:  adjList = [[2,4],[1,3],[2,4],[1,3]]
+ *   Output: [[2,4],[1,3],[2,4],[1,3]]
+ *   Why:    Node 1 links to 2 and 4, node 2 links to 1 and 3, and so on. The copy has the same
+ *             shape but brand-new nodes.
+ *
+ * Example 2:
+ *   Input:  adjList = [[]]
+ *   Output: [[]]
+ *   Why:    One node with no neighbours.
+ *
+ * Example 3:
+ *   Input:  adjList = []
+ *   Output: []
+ *   Why:    Empty graph: return null.
+ *
+ * Constraints:
+ *   - 0 <= number of nodes <= 100
+ *   - 1 <= Node.val <= 100, values are unique
+ *   - no repeated edges, no self-loops, the graph is connected
+ *
  * Hint (only after 25 min stuck): DFS/BFS with a HashMap from original node to its copy.
  */
 public class CloneGraph {
@@ -33,14 +54,49 @@ public class CloneGraph {
 
     public static void main(String[] args) {
         var s = new CloneGraph();
-        Node original = build(new int[][] {{2, 4}, {1, 3}, {2, 4}, {1, 3}});
-        check(() -> describe(s.cloneGraph(original)), describe(original), "same shape: 4-cycle");
-        check(() -> {
-            Node copy = s.cloneGraph(original);
-            return copy != null && copy != original && copy.neighbors.get(0) != original.neighbors.get(0);
-        }, true, "returns new nodes, not the original ones");
+        int[][][] shapes = {
+                {{2, 4}, {1, 3}, {2, 4}, {1, 3}},           // 4-cycle
+                {{}},                                       // one node, no neighbours
+                {{2}, {1}},                                 // two nodes
+                {{2, 3}, {1, 3}, {1, 2}},                   // triangle
+                {{2}, {1, 3}, {2, 4}, {3, 5}, {4}},         // path of 5
+                {{2, 3, 4, 5}, {1}, {1}, {1}, {1}},         // star
+                {{2, 3, 4}, {1, 3, 4}, {1, 2, 4}, {1, 2, 3}}, // complete graph K4
+        };
+        String[] names = {"4-cycle", "one node", "two nodes", "triangle", "path of 5", "star", "complete graph K4"};
+        for (int i = 0; i < shapes.length; i++) {
+            Node original = build(shapes[i]);
+            check(() -> describe(s.cloneGraph(original)), describe(original), "same shape: " + names[i]);
+            check(() -> {
+                Node copy = s.cloneGraph(original);
+                return copy != null && copy != original && copy.val == original.val && sharesNothing(copy, original);
+            }, true, "deep copy, no shared nodes: " + names[i]);
+        }
+        int[][] big = new int[100][];
+        for (int i = 0; i < 100; i++) big[i] = new int[] {(i + 99) % 100 + 1, (i + 1) % 100 + 1}; // 100-node ring
+        Node ring = build(big);
+        check(() -> describe(s.cloneGraph(ring)), describe(ring), "same shape: 100-node ring");
+        check(() -> sharesNothing(s.cloneGraph(ring), ring), true, "deep copy, no shared nodes: 100-node ring");
         check(() -> s.cloneGraph(null), null, "empty graph");
         summary();
+    }
+
+    /** True if no node reachable from copy is also reachable from original. */
+    static boolean sharesNothing(Node copy, Node original) {
+        Set<Node> originals = Collections.newSetFromMap(new IdentityHashMap<>());
+        Deque<Node> stack = new ArrayDeque<>(List.of(original));
+        while (!stack.isEmpty()) {
+            Node n = stack.pop();
+            if (originals.add(n)) stack.addAll(n.neighbors);
+        }
+        Set<Node> seen = Collections.newSetFromMap(new IdentityHashMap<>());
+        stack.push(copy);
+        while (!stack.isEmpty()) {
+            Node n = stack.pop();
+            if (originals.contains(n)) return false;
+            if (seen.add(n)) stack.addAll(n.neighbors);
+        }
+        return true;
     }
 
     // ---------------------------------------------------------- helpers for the tests

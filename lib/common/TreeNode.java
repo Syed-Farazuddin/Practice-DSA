@@ -62,6 +62,17 @@ public class TreeNode {
         return out;
     }
 
+    /** A degenerate tree 1 → 2 → ... → n where every next node is the left child. Handy for deep-recursion tests. */
+    public static TreeNode leftChain(int n) {
+        if (n <= 0) return null;
+        TreeNode root = new TreeNode(1), cur = root;
+        for (int i = 2; i <= n; i++) {
+            cur.left = new TreeNode(i);
+            cur = cur.left;
+        }
+        return root;
+    }
+
     /** First node with this value (DFS), or null. */
     public static TreeNode find(TreeNode root, int val) {
         if (root == null) return null;

@@ -33,9 +33,9 @@ Study first: [`01.DP/study/`](01.DP/study/) · Extra: [`good_to_practice/`](01.D
 
 - [x] Q1 · [Climbing Stairs](https://leetcode.com/problems/climbing-stairs/) · 🟢 Easy
 - [x] Q2 · [Frog Jump](https://www.naukri.com/code360/problems/frog-jump_3621012) · 🟢 Easy
-- [ ] Q3 · [Frog Jump with K Distances](https://www.geeksforgeeks.org/problems/minimal-cost/1) · 🟡 Medium
-- [ ] Q4 · [House Robber](https://leetcode.com/problems/house-robber/) · 🟡 Medium
-- [ ] Q5 · [House Robber II](https://leetcode.com/problems/house-robber-ii/) · 🟡 Medium
+- [x] Q3 · [Frog Jump with K Distances](https://www.geeksforgeeks.org/problems/minimal-cost/1) · 🟡 Medium
+- [x] Q4 · [House Robber](https://leetcode.com/problems/house-robber/) · 🟡 Medium
+- [x] Q5 · [House Robber II](https://leetcode.com/problems/house-robber-ii/) · 🟡 Medium
 
 ### Day 2 · DP on grids  ·  [`01.DP/solve/day02`](01.DP/solve/day02/README.md)
 

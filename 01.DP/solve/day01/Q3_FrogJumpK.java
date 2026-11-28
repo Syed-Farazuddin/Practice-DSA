@@ -12,6 +12,21 @@ import static common.Check.*;
  * Same as Frog Jump, but from stair i the frog can jump to any of i+1, i+2, ..., i+k. A jump from
  * i to j costs |heights[i] - heights[j]|. Return the minimum total cost to reach stair n-1.
  *
+ * Example 1:
+ *   Input:  heights = [10,30,40,50,20], k = 3
+ *   Output: 30
+ *   Why:    0→1 costs 20, then 1→4 costs |30-20| = 10. Total 30.
+ *
+ * Example 2:
+ *   Input:  heights = [10,20,10], k = 1
+ *   Output: 20
+ *   Why:    k = 1: every stair must be visited. 10 + 10 = 20.
+ *
+ * Constraints:
+ *   - 1 <= n <= 10000
+ *   - 1 <= k <= 100
+ *   - 1 <= heights[i] <= 10000
+ *
  * Solve it 4 times, one method per step: recursion → memoization → tabulation → space optimized.
  * Each step has its own tests below. See ../../study/02-recursion-to-space-optimized.md.
  *
@@ -111,17 +126,56 @@ public class Q3_FrogJumpK {
     public static void main(String[] args) {
         var s = new Q3_FrogJumpK();
         System.out.println("\n— Step 1 · Recursion —");
-        check(() -> s.minCostRecursive(new int[] {10, 30, 40, 50, 20}, 3), 30, "k = 3");
-        check(() -> s.minCostRecursive(new int[] {10, 20, 10}, 1), 20, "k = 1");
+        check(() -> s.minCostRecursive(new int[] {10, 30, 40, 50, 20}, 3), 30, "[10,30,40,50,20], 3");
+        check(() -> s.minCostRecursive(new int[] {10, 20, 10}, 1), 20, "[10,20,10], 1");
+        check(() -> s.minCostRecursive(new int[] {5}, 3), 0, "one stair → 0");
+        check(() -> s.minCostRecursive(new int[] {10, 20, 10}, 2), 0, "k = 2: jump straight over the middle");
+        check(() -> s.minCostRecursive(new int[] {10, 30, 40, 50, 20}, 4), 10, "k reaches the last stair in one jump");
+        check(() -> s.minCostRecursive(new int[] {10, 30, 40, 50, 20}, 100), 10, "k much bigger than n");
+        check(() -> s.minCostRecursive(new int[] {40, 10, 20, 70, 80, 10, 20, 70, 80, 60}, 4), 40, "10 stairs, k = 4");
+        check(() -> s.minCostRecursive(new int[] {4, 4, 4, 4}, 2), 0, "all equal → 0");
+        check(() -> s.minCostRecursive(new int[] {1, 5, 1, 5, 1, 5, 1}, 1), 24, "k = 1 zig-zag: pay every step");
+        check(() -> s.minCostRecursive(new int[] {1, 5, 1, 5, 1, 5, 1}, 2), 0, "k = 2 zig-zag: hop over every peak");
+        check(() -> s.minCostRecursive(rand(20, 1, 100, 3), 3), 197, "20 random stairs, k = 3");
         System.out.println("\n— Step 2 · Memoization (top-down) —");
-        check(() -> s.minCostMemo(new int[] {10, 30, 40, 50, 20}, 3), 30, "k = 3");
-        check(() -> s.minCostMemo(new int[] {10, 20, 10}, 1), 20, "k = 1");
+        check(() -> s.minCostMemo(new int[] {10, 30, 40, 50, 20}, 3), 30, "[10,30,40,50,20], 3");
+        check(() -> s.minCostMemo(new int[] {10, 20, 10}, 1), 20, "[10,20,10], 1");
+        check(() -> s.minCostMemo(new int[] {5}, 3), 0, "one stair → 0");
+        check(() -> s.minCostMemo(new int[] {10, 20, 10}, 2), 0, "k = 2: jump straight over the middle");
+        check(() -> s.minCostMemo(new int[] {10, 30, 40, 50, 20}, 4), 10, "k reaches the last stair in one jump");
+        check(() -> s.minCostMemo(new int[] {10, 30, 40, 50, 20}, 100), 10, "k much bigger than n");
+        check(() -> s.minCostMemo(new int[] {40, 10, 20, 70, 80, 10, 20, 70, 80, 60}, 4), 40, "10 stairs, k = 4");
+        check(() -> s.minCostMemo(new int[] {4, 4, 4, 4}, 2), 0, "all equal → 0");
+        check(() -> s.minCostMemo(new int[] {1, 5, 1, 5, 1, 5, 1}, 1), 24, "k = 1 zig-zag: pay every step");
+        check(() -> s.minCostMemo(new int[] {1, 5, 1, 5, 1, 5, 1}, 2), 0, "k = 2 zig-zag: hop over every peak");
+        check(() -> s.minCostMemo(rand(20, 1, 100, 3), 3), 197, "20 random stairs, k = 3");
+        check(() -> s.minCostMemo(rand(10000, 1, 10000, 5), 100), 7981, "10000 stairs, k = 100");
         System.out.println("\n— Step 3 · Tabulation (bottom-up) —");
-        check(() -> s.minCostTabulation(new int[] {10, 30, 40, 50, 20}, 3), 30, "k = 3");
-        check(() -> s.minCostTabulation(new int[] {10, 20, 10}, 1), 20, "k = 1");
+        check(() -> s.minCostTabulation(new int[] {10, 30, 40, 50, 20}, 3), 30, "[10,30,40,50,20], 3");
+        check(() -> s.minCostTabulation(new int[] {10, 20, 10}, 1), 20, "[10,20,10], 1");
+        check(() -> s.minCostTabulation(new int[] {5}, 3), 0, "one stair → 0");
+        check(() -> s.minCostTabulation(new int[] {10, 20, 10}, 2), 0, "k = 2: jump straight over the middle");
+        check(() -> s.minCostTabulation(new int[] {10, 30, 40, 50, 20}, 4), 10, "k reaches the last stair in one jump");
+        check(() -> s.minCostTabulation(new int[] {10, 30, 40, 50, 20}, 100), 10, "k much bigger than n");
+        check(() -> s.minCostTabulation(new int[] {40, 10, 20, 70, 80, 10, 20, 70, 80, 60}, 4), 40, "10 stairs, k = 4");
+        check(() -> s.minCostTabulation(new int[] {4, 4, 4, 4}, 2), 0, "all equal → 0");
+        check(() -> s.minCostTabulation(new int[] {1, 5, 1, 5, 1, 5, 1}, 1), 24, "k = 1 zig-zag: pay every step");
+        check(() -> s.minCostTabulation(new int[] {1, 5, 1, 5, 1, 5, 1}, 2), 0, "k = 2 zig-zag: hop over every peak");
+        check(() -> s.minCostTabulation(rand(20, 1, 100, 3), 3), 197, "20 random stairs, k = 3");
+        check(() -> s.minCostTabulation(rand(10000, 1, 10000, 5), 100), 7981, "10000 stairs, k = 100");
         System.out.println("\n— Step 4 · Space optimization —");
-        check(() -> s.minCostSpaceOptimized(new int[] {10, 30, 40, 50, 20}, 3), 30, "k = 3");
-        check(() -> s.minCostSpaceOptimized(new int[] {10, 20, 10}, 1), 20, "k = 1");
+        check(() -> s.minCostSpaceOptimized(new int[] {10, 30, 40, 50, 20}, 3), 30, "[10,30,40,50,20], 3");
+        check(() -> s.minCostSpaceOptimized(new int[] {10, 20, 10}, 1), 20, "[10,20,10], 1");
+        check(() -> s.minCostSpaceOptimized(new int[] {5}, 3), 0, "one stair → 0");
+        check(() -> s.minCostSpaceOptimized(new int[] {10, 20, 10}, 2), 0, "k = 2: jump straight over the middle");
+        check(() -> s.minCostSpaceOptimized(new int[] {10, 30, 40, 50, 20}, 4), 10, "k reaches the last stair in one jump");
+        check(() -> s.minCostSpaceOptimized(new int[] {10, 30, 40, 50, 20}, 100), 10, "k much bigger than n");
+        check(() -> s.minCostSpaceOptimized(new int[] {40, 10, 20, 70, 80, 10, 20, 70, 80, 60}, 4), 40, "10 stairs, k = 4");
+        check(() -> s.minCostSpaceOptimized(new int[] {4, 4, 4, 4}, 2), 0, "all equal → 0");
+        check(() -> s.minCostSpaceOptimized(new int[] {1, 5, 1, 5, 1, 5, 1}, 1), 24, "k = 1 zig-zag: pay every step");
+        check(() -> s.minCostSpaceOptimized(new int[] {1, 5, 1, 5, 1, 5, 1}, 2), 0, "k = 2 zig-zag: hop over every peak");
+        check(() -> s.minCostSpaceOptimized(rand(20, 1, 100, 3), 3), 197, "20 random stairs, k = 3");
+        check(() -> s.minCostSpaceOptimized(rand(10000, 1, 10000, 5), 100), 7981, "10000 stairs, k = 100");
         summary();
     }
 }

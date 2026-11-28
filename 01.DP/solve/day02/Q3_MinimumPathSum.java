@@ -12,6 +12,20 @@ import static common.Check.*;
  * Find the path from top-left to bottom-right (moving only right or down) with the smallest sum of
  * numbers.
  *
+ * Example 1:
+ *   Input:  grid = [[1,3,1],[1,5,1],[4,2,1]]
+ *   Output: 7
+ *   Why:    1 → 3 → 1 → 1 → 1 = 7.
+ *
+ * Example 2:
+ *   Input:  grid = [[1,2,3],[4,5,6]]
+ *   Output: 12
+ *   Why:    1 → 2 → 3 → 6 = 12.
+ *
+ * Constraints:
+ *   - 1 <= m, n <= 200
+ *   - 0 <= grid[i][j] <= 200
+ *
  * Solve it 4 times, one method per step: recursion → memoization → tabulation → space optimized.
  * Each step has its own tests below. See ../../study/02-recursion-to-space-optimized.md.
  *
@@ -51,15 +65,69 @@ public class Q3_MinimumPathSum {
         System.out.println("\n— Step 1 · Recursion —");
         check(() -> s.minPathSumRecursive(new int[][] {{1, 3, 1}, {1, 5, 1}, {4, 2, 1}}), 7, "3 x 3");
         check(() -> s.minPathSumRecursive(new int[][] {{1, 2, 3}, {4, 5, 6}}), 12, "2 x 3");
+        check(() -> s.minPathSumRecursive(new int[][] {{5}}), 5, "1 x 1: just that cell");
+        check(() -> s.minPathSumRecursive(new int[][] {{0}}), 0, "1 x 1 zero");
+        check(() -> s.minPathSumRecursive(new int[][] {{1, 2, 3, 4}}), 10, "single row: sum of the row");
+        check(() -> s.minPathSumRecursive(new int[][] {{1}, {2}, {3}}), 6, "single column: sum of the column");
+        check(() -> s.minPathSumRecursive(new int[][] {{0, 0}, {0, 0}}), 0, "all zeros");
+        check(() -> s.minPathSumRecursive(new int[][] {{1, 100, 1}, {1, 100, 1}, {1, 1, 1}}),
+                5, "go down the left, then across the bottom");
+        check(() -> s.minPathSumRecursive(new int[][] {{1, 1, 1}, {100, 100, 1}, {100, 100, 1}}),
+                5, "go across the top, then down the right");
+        check(() -> s.minPathSumRecursive(new int[][] {{9, 1, 4, 8}, {6, 2, 7, 3}, {5, 3, 1, 9}}), 25, "3 x 4");
+        check(() -> s.minPathSumRecursive(new int[][] {{200, 200, 200, 200}, {200, 200, 200, 200}, {200, 200, 200, 200}, {200, 200, 200, 200}}),
+                1400, "all max values");
         System.out.println("\n— Step 2 · Memoization (top-down) —");
         check(() -> s.minPathSumMemo(new int[][] {{1, 3, 1}, {1, 5, 1}, {4, 2, 1}}), 7, "3 x 3");
         check(() -> s.minPathSumMemo(new int[][] {{1, 2, 3}, {4, 5, 6}}), 12, "2 x 3");
+        check(() -> s.minPathSumMemo(new int[][] {{5}}), 5, "1 x 1: just that cell");
+        check(() -> s.minPathSumMemo(new int[][] {{0}}), 0, "1 x 1 zero");
+        check(() -> s.minPathSumMemo(new int[][] {{1, 2, 3, 4}}), 10, "single row: sum of the row");
+        check(() -> s.minPathSumMemo(new int[][] {{1}, {2}, {3}}), 6, "single column: sum of the column");
+        check(() -> s.minPathSumMemo(new int[][] {{0, 0}, {0, 0}}), 0, "all zeros");
+        check(() -> s.minPathSumMemo(new int[][] {{1, 100, 1}, {1, 100, 1}, {1, 1, 1}}),
+                5, "go down the left, then across the bottom");
+        check(() -> s.minPathSumMemo(new int[][] {{1, 1, 1}, {100, 100, 1}, {100, 100, 1}}),
+                5, "go across the top, then down the right");
+        check(() -> s.minPathSumMemo(new int[][] {{9, 1, 4, 8}, {6, 2, 7, 3}, {5, 3, 1, 9}}), 25, "3 x 4");
+        check(() -> s.minPathSumMemo(new int[][] {{200, 200, 200, 200}, {200, 200, 200, 200}, {200, 200, 200, 200}, {200, 200, 200, 200}}),
+                1400, "all max values");
+        check(() -> s.minPathSumMemo(new int[][] {{0, 3, 6, 9, 2, 5, 8, 1, 4, 7, 0, 3, 6, 9}, {7, 0, 3, 6, 9, 2, 5, 8, 1, 4, 7, 0, 3, 6}, {4, 7, 0, 3, 6, 9, 2, 5, 8, 1, 4, 7, 0, 3}, {1, 4, 7, 0, 3, 6, 9, 2, 5, 8, 1, 4, 7, 0}, {8, 1, 4, 7, 0, 3, 6, 9, 2, 5, 8, 1, 4, 7}, {5, 8, 1, 4, 7, 0, 3, 6, 9, 2, 5, 8, 1, 4}, {2, 5, 8, 1, 4, 7, 0, 3, 6, 9, 2, 5, 8, 1}, {9, 2, 5, 8, 1, 4, 7, 0, 3, 6, 9, 2, 5, 8}, {6, 9, 2, 5, 8, 1, 4, 7, 0, 3, 6, 9, 2, 5}, {3, 6, 9, 2, 5, 8, 1, 4, 7, 0, 3, 6, 9, 2}, {0, 3, 6, 9, 2, 5, 8, 1, 4, 7, 0, 3, 6, 9}, {7, 0, 3, 6, 9, 2, 5, 8, 1, 4, 7, 0, 3, 6}, {4, 7, 0, 3, 6, 9, 2, 5, 8, 1, 4, 7, 0, 3}, {1, 4, 7, 0, 3, 6, 9, 2, 5, 8, 1, 4, 7, 0}}),
+                39, "14 x 14");
         System.out.println("\n— Step 3 · Tabulation (bottom-up) —");
         check(() -> s.minPathSumTabulation(new int[][] {{1, 3, 1}, {1, 5, 1}, {4, 2, 1}}), 7, "3 x 3");
         check(() -> s.minPathSumTabulation(new int[][] {{1, 2, 3}, {4, 5, 6}}), 12, "2 x 3");
+        check(() -> s.minPathSumTabulation(new int[][] {{5}}), 5, "1 x 1: just that cell");
+        check(() -> s.minPathSumTabulation(new int[][] {{0}}), 0, "1 x 1 zero");
+        check(() -> s.minPathSumTabulation(new int[][] {{1, 2, 3, 4}}), 10, "single row: sum of the row");
+        check(() -> s.minPathSumTabulation(new int[][] {{1}, {2}, {3}}), 6, "single column: sum of the column");
+        check(() -> s.minPathSumTabulation(new int[][] {{0, 0}, {0, 0}}), 0, "all zeros");
+        check(() -> s.minPathSumTabulation(new int[][] {{1, 100, 1}, {1, 100, 1}, {1, 1, 1}}),
+                5, "go down the left, then across the bottom");
+        check(() -> s.minPathSumTabulation(new int[][] {{1, 1, 1}, {100, 100, 1}, {100, 100, 1}}),
+                5, "go across the top, then down the right");
+        check(() -> s.minPathSumTabulation(new int[][] {{9, 1, 4, 8}, {6, 2, 7, 3}, {5, 3, 1, 9}}), 25, "3 x 4");
+        check(() -> s.minPathSumTabulation(new int[][] {{200, 200, 200, 200}, {200, 200, 200, 200}, {200, 200, 200, 200}, {200, 200, 200, 200}}),
+                1400, "all max values");
+        check(() -> s.minPathSumTabulation(new int[][] {{0, 3, 6, 9, 2, 5, 8, 1, 4, 7, 0, 3, 6, 9}, {7, 0, 3, 6, 9, 2, 5, 8, 1, 4, 7, 0, 3, 6}, {4, 7, 0, 3, 6, 9, 2, 5, 8, 1, 4, 7, 0, 3}, {1, 4, 7, 0, 3, 6, 9, 2, 5, 8, 1, 4, 7, 0}, {8, 1, 4, 7, 0, 3, 6, 9, 2, 5, 8, 1, 4, 7}, {5, 8, 1, 4, 7, 0, 3, 6, 9, 2, 5, 8, 1, 4}, {2, 5, 8, 1, 4, 7, 0, 3, 6, 9, 2, 5, 8, 1}, {9, 2, 5, 8, 1, 4, 7, 0, 3, 6, 9, 2, 5, 8}, {6, 9, 2, 5, 8, 1, 4, 7, 0, 3, 6, 9, 2, 5}, {3, 6, 9, 2, 5, 8, 1, 4, 7, 0, 3, 6, 9, 2}, {0, 3, 6, 9, 2, 5, 8, 1, 4, 7, 0, 3, 6, 9}, {7, 0, 3, 6, 9, 2, 5, 8, 1, 4, 7, 0, 3, 6}, {4, 7, 0, 3, 6, 9, 2, 5, 8, 1, 4, 7, 0, 3}, {1, 4, 7, 0, 3, 6, 9, 2, 5, 8, 1, 4, 7, 0}}),
+                39, "14 x 14");
         System.out.println("\n— Step 4 · Space optimization —");
         check(() -> s.minPathSumSpaceOptimized(new int[][] {{1, 3, 1}, {1, 5, 1}, {4, 2, 1}}), 7, "3 x 3");
         check(() -> s.minPathSumSpaceOptimized(new int[][] {{1, 2, 3}, {4, 5, 6}}), 12, "2 x 3");
+        check(() -> s.minPathSumSpaceOptimized(new int[][] {{5}}), 5, "1 x 1: just that cell");
+        check(() -> s.minPathSumSpaceOptimized(new int[][] {{0}}), 0, "1 x 1 zero");
+        check(() -> s.minPathSumSpaceOptimized(new int[][] {{1, 2, 3, 4}}), 10, "single row: sum of the row");
+        check(() -> s.minPathSumSpaceOptimized(new int[][] {{1}, {2}, {3}}), 6, "single column: sum of the column");
+        check(() -> s.minPathSumSpaceOptimized(new int[][] {{0, 0}, {0, 0}}), 0, "all zeros");
+        check(() -> s.minPathSumSpaceOptimized(new int[][] {{1, 100, 1}, {1, 100, 1}, {1, 1, 1}}),
+                5, "go down the left, then across the bottom");
+        check(() -> s.minPathSumSpaceOptimized(new int[][] {{1, 1, 1}, {100, 100, 1}, {100, 100, 1}}),
+                5, "go across the top, then down the right");
+        check(() -> s.minPathSumSpaceOptimized(new int[][] {{9, 1, 4, 8}, {6, 2, 7, 3}, {5, 3, 1, 9}}), 25, "3 x 4");
+        check(() -> s.minPathSumSpaceOptimized(new int[][] {{200, 200, 200, 200}, {200, 200, 200, 200}, {200, 200, 200, 200}, {200, 200, 200, 200}}),
+                1400, "all max values");
+        check(() -> s.minPathSumSpaceOptimized(new int[][] {{0, 3, 6, 9, 2, 5, 8, 1, 4, 7, 0, 3, 6, 9}, {7, 0, 3, 6, 9, 2, 5, 8, 1, 4, 7, 0, 3, 6}, {4, 7, 0, 3, 6, 9, 2, 5, 8, 1, 4, 7, 0, 3}, {1, 4, 7, 0, 3, 6, 9, 2, 5, 8, 1, 4, 7, 0}, {8, 1, 4, 7, 0, 3, 6, 9, 2, 5, 8, 1, 4, 7}, {5, 8, 1, 4, 7, 0, 3, 6, 9, 2, 5, 8, 1, 4}, {2, 5, 8, 1, 4, 7, 0, 3, 6, 9, 2, 5, 8, 1}, {9, 2, 5, 8, 1, 4, 7, 0, 3, 6, 9, 2, 5, 8}, {6, 9, 2, 5, 8, 1, 4, 7, 0, 3, 6, 9, 2, 5}, {3, 6, 9, 2, 5, 8, 1, 4, 7, 0, 3, 6, 9, 2}, {0, 3, 6, 9, 2, 5, 8, 1, 4, 7, 0, 3, 6, 9}, {7, 0, 3, 6, 9, 2, 5, 8, 1, 4, 7, 0, 3, 6}, {4, 7, 0, 3, 6, 9, 2, 5, 8, 1, 4, 7, 0, 3}, {1, 4, 7, 0, 3, 6, 9, 2, 5, 8, 1, 4, 7, 0}}),
+                39, "14 x 14");
         summary();
     }
 }

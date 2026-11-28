@@ -11,6 +11,16 @@ import static common.Check.*;
  *
  * Return [first, last] index of target in the sorted array, or [-1, -1]. O(log n).
  *
+ * Example 1:
+ *   Input:  nums = [5,7,7,8,8,10], target = 8
+ *   Output: [3,4]
+ *   Why:    8 is at indexes 3 and 4.
+ *
+ * Constraints:
+ *   - 0 <= nums.length <= 10^5
+ *   - -10^9 <= nums[i], target <= 10^9
+ *   - nums is sorted ascending
+ *
  * Hint (only after 25 min stuck): Two binary searches: lower bound of target, and lower bound of
  * target + 1, minus one.
  */
@@ -28,6 +38,16 @@ public class Q2_FindFirstAndLastPositionOfElementInSortedArray {
         check(() -> s.searchRange(new int[] {5, 7, 7, 8, 8, 10}, 8), new int[] {3, 4}, "two 8s");
         check(() -> s.searchRange(new int[] {5, 7, 7, 8, 8, 10}, 6), new int[] {-1, -1}, "missing");
         check(() -> s.searchRange(new int[] {}, 0), new int[] {-1, -1}, "empty");
+        check(() -> s.searchRange(new int[] {1}, 1), new int[] {0, 0}, "one element, found");
+        check(() -> s.searchRange(new int[] {1}, 0), new int[] {-1, -1}, "one element, missing");
+        check(() -> s.searchRange(new int[] {2, 2}, 2), new int[] {0, 1}, "all elements equal target");
+        check(() -> s.searchRange(new int[] {1, 2, 3}, 1), new int[] {0, 0}, "at the start");
+        check(() -> s.searchRange(new int[] {1, 2, 3}, 3), new int[] {2, 2}, "at the end");
+        check(() -> s.searchRange(new int[] {1, 2, 2, 2, 2, 3}, 2), new int[] {1, 4}, "a run in the middle");
+        check(() -> s.searchRange(new int[] {-1000000000, 1000000000}, 1000000000), new int[] {1, 1}, "extreme values");
+        check(() -> s.searchRange(filled(100000, 7), 7),
+                new int[] {0, 99999}, "100000 copies (linear scan from the hit is O(n))");
+        check(() -> s.searchRange(range(0, 100000), 99999), new int[] {99999, 99999}, "100000 distinct, last one");
         summary();
     }
 }

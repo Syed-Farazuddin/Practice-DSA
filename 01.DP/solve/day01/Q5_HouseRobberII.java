@@ -11,6 +11,20 @@ import static common.Check.*;
  *
  * Same as House Robber, but the houses are in a circle: the first and last house are neighbours.
  *
+ * Example 1:
+ *   Input:  nums = [2,3,2]
+ *   Output: 3
+ *   Why:    Houses 0 and 2 are neighbours (circle), so rob just house 1.
+ *
+ * Example 2:
+ *   Input:  nums = [1,2,3,1]
+ *   Output: 4
+ *   Why:    Rob house 0 (1) and house 2 (3).
+ *
+ * Constraints:
+ *   - 1 <= nums.length <= 100
+ *   - 0 <= nums[i] <= 1000
+ *
  * Solve it 4 times, one method per step: recursion → memoization → tabulation → space optimized.
  * Each step has its own tests below. See ../../study/02-recursion-to-space-optimized.md.
  *
@@ -51,22 +65,61 @@ public class Q5_HouseRobberII {
         check(() -> s.robRecursive(new int[] {2, 3, 2}), 3, "[2,3,2]");
         check(() -> s.robRecursive(new int[] {1, 2, 3, 1}), 4, "[1,2,3,1]");
         check(() -> s.robRecursive(new int[] {1, 2, 3}), 3, "[1,2,3]");
-        check(() -> s.robRecursive(new int[] {7}), 7, "one house");
+        check(() -> s.robRecursive(new int[] {7}), 7, "one house: rob it");
+        check(() -> s.robRecursive(new int[] {1, 2}), 2, "two houses: they touch, take the bigger");
+        check(() -> s.robRecursive(new int[] {3, 3}), 3, "two equal houses");
+        check(() -> s.robRecursive(new int[] {5, 1, 1, 5}), 6, "[5,1,1,5]: first and last touch, so 6 not 10");
+        check(() -> s.robRecursive(new int[] {200, 3, 140, 20, 10}), 340, "[200,3,140,20,10] → 340");
+        check(() -> s.robRecursive(new int[] {1, 3, 1, 3, 100}), 103, "best set uses the last house, so skip the first");
+        check(() -> s.robRecursive(new int[] {0, 0, 0, 0}), 0, "all zero");
+        check(() -> s.robRecursive(new int[] {4, 1, 2, 7, 5, 3, 1}), 14, "7 houses");
+        check(() -> s.robRecursive(new int[] {1000, 1, 1, 1000}), 1001, "two big houses at both ends");
+        check(() -> s.robRecursive(rand(30, 0, 1000, 17)), 9267, "30 random houses");
         System.out.println("\n— Step 2 · Memoization (top-down) —");
         check(() -> s.robMemo(new int[] {2, 3, 2}), 3, "[2,3,2]");
         check(() -> s.robMemo(new int[] {1, 2, 3, 1}), 4, "[1,2,3,1]");
         check(() -> s.robMemo(new int[] {1, 2, 3}), 3, "[1,2,3]");
-        check(() -> s.robMemo(new int[] {7}), 7, "one house");
+        check(() -> s.robMemo(new int[] {7}), 7, "one house: rob it");
+        check(() -> s.robMemo(new int[] {1, 2}), 2, "two houses: they touch, take the bigger");
+        check(() -> s.robMemo(new int[] {3, 3}), 3, "two equal houses");
+        check(() -> s.robMemo(new int[] {5, 1, 1, 5}), 6, "[5,1,1,5]: first and last touch, so 6 not 10");
+        check(() -> s.robMemo(new int[] {200, 3, 140, 20, 10}), 340, "[200,3,140,20,10] → 340");
+        check(() -> s.robMemo(new int[] {1, 3, 1, 3, 100}), 103, "best set uses the last house, so skip the first");
+        check(() -> s.robMemo(new int[] {0, 0, 0, 0}), 0, "all zero");
+        check(() -> s.robMemo(new int[] {4, 1, 2, 7, 5, 3, 1}), 14, "7 houses");
+        check(() -> s.robMemo(new int[] {1000, 1, 1, 1000}), 1001, "two big houses at both ends");
+        check(() -> s.robMemo(rand(30, 0, 1000, 17)), 9267, "30 random houses");
+        check(() -> s.robMemo(rand(100, 0, 1000, 23)), 29351, "100 random houses");
         System.out.println("\n— Step 3 · Tabulation (bottom-up) —");
         check(() -> s.robTabulation(new int[] {2, 3, 2}), 3, "[2,3,2]");
         check(() -> s.robTabulation(new int[] {1, 2, 3, 1}), 4, "[1,2,3,1]");
         check(() -> s.robTabulation(new int[] {1, 2, 3}), 3, "[1,2,3]");
-        check(() -> s.robTabulation(new int[] {7}), 7, "one house");
+        check(() -> s.robTabulation(new int[] {7}), 7, "one house: rob it");
+        check(() -> s.robTabulation(new int[] {1, 2}), 2, "two houses: they touch, take the bigger");
+        check(() -> s.robTabulation(new int[] {3, 3}), 3, "two equal houses");
+        check(() -> s.robTabulation(new int[] {5, 1, 1, 5}), 6, "[5,1,1,5]: first and last touch, so 6 not 10");
+        check(() -> s.robTabulation(new int[] {200, 3, 140, 20, 10}), 340, "[200,3,140,20,10] → 340");
+        check(() -> s.robTabulation(new int[] {1, 3, 1, 3, 100}), 103, "best set uses the last house, so skip the first");
+        check(() -> s.robTabulation(new int[] {0, 0, 0, 0}), 0, "all zero");
+        check(() -> s.robTabulation(new int[] {4, 1, 2, 7, 5, 3, 1}), 14, "7 houses");
+        check(() -> s.robTabulation(new int[] {1000, 1, 1, 1000}), 1001, "two big houses at both ends");
+        check(() -> s.robTabulation(rand(30, 0, 1000, 17)), 9267, "30 random houses");
+        check(() -> s.robTabulation(rand(100, 0, 1000, 23)), 29351, "100 random houses");
         System.out.println("\n— Step 4 · Space optimization —");
         check(() -> s.robSpaceOptimized(new int[] {2, 3, 2}), 3, "[2,3,2]");
         check(() -> s.robSpaceOptimized(new int[] {1, 2, 3, 1}), 4, "[1,2,3,1]");
         check(() -> s.robSpaceOptimized(new int[] {1, 2, 3}), 3, "[1,2,3]");
-        check(() -> s.robSpaceOptimized(new int[] {7}), 7, "one house");
+        check(() -> s.robSpaceOptimized(new int[] {7}), 7, "one house: rob it");
+        check(() -> s.robSpaceOptimized(new int[] {1, 2}), 2, "two houses: they touch, take the bigger");
+        check(() -> s.robSpaceOptimized(new int[] {3, 3}), 3, "two equal houses");
+        check(() -> s.robSpaceOptimized(new int[] {5, 1, 1, 5}), 6, "[5,1,1,5]: first and last touch, so 6 not 10");
+        check(() -> s.robSpaceOptimized(new int[] {200, 3, 140, 20, 10}), 340, "[200,3,140,20,10] → 340");
+        check(() -> s.robSpaceOptimized(new int[] {1, 3, 1, 3, 100}), 103, "best set uses the last house, so skip the first");
+        check(() -> s.robSpaceOptimized(new int[] {0, 0, 0, 0}), 0, "all zero");
+        check(() -> s.robSpaceOptimized(new int[] {4, 1, 2, 7, 5, 3, 1}), 14, "7 houses");
+        check(() -> s.robSpaceOptimized(new int[] {1000, 1, 1, 1000}), 1001, "two big houses at both ends");
+        check(() -> s.robSpaceOptimized(rand(30, 0, 1000, 17)), 9267, "30 random houses");
+        check(() -> s.robSpaceOptimized(rand(100, 0, 1000, 23)), 29351, "100 random houses");
         summary();
     }
 }

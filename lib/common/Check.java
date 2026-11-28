@@ -94,20 +94,107 @@ public final class Check {
         return g;
     }
 
+    /** from, from+1, ..., to-1. Handy for big test inputs: range(1, 1001) is 1..1000. */
+    public static int[] range(int from, int to) {
+        int[] a = new int[Math.max(0, to - from)];
+        for (int i = 0; i < a.length; i++) a[i] = from + i;
+        return a;
+    }
+
+    /** 0, 1, ..., n-1 rotated left by k: rotated(5, 2) is {2, 3, 4, 0, 1}. */
+    public static int[] rotated(int n, int k) {
+        int[] a = new int[n];
+        for (int i = 0; i < n; i++) a[i] = (i + k) % n;
+        return a;
+    }
+
+    /** n copies of value. */
+    public static int[] filled(int n, int value) {
+        int[] a = new int[n];
+        Arrays.fill(a, value);
+        return a;
+    }
+
+    /** n pseudo-random ints in [lo, hi], always the same for the same seed (so expected answers are fixed). */
+    public static int[] rand(int n, int lo, int hi, int seed) {
+        int[] a = new int[n];
+        long x = seed;
+        for (int i = 0; i < n; i++) {
+            x = (x * 1103515245L + 12345L) & 0x7fffffffL;
+            a[i] = lo + (int) (x % (hi - lo + 1L));
+        }
+        return a;
+    }
+
+    /** rows x cols grid filled row by row with rand(rows * cols, lo, hi, seed). */
+    public static int[][] randGrid(int rows, int cols, int lo, int hi, int seed) {
+        int[] flat = rand(rows * cols, lo, hi, seed);
+        int[][] g = new int[rows][cols];
+        for (int i = 0; i < rows; i++) System.arraycopy(flat, i * cols, g[i], 0, cols);
+        return g;
+    }
+
+    /** rows x cols grid where every cell is value. */
+    public static int[][] filledGrid(int rows, int cols, int value) {
+        int[][] g = new int[rows][cols];
+        for (int[] row : g) Arrays.fill(row, value);
+        return g;
+    }
+
+    /** Edges of a path 0-1-2-...-(n-1): {{0, 1}, {1, 2}, ...}. */
+    public static int[][] chain(int n) {
+        return chain(0, n - 1);
+    }
+
+    /** Edges of a path first-(first+1)-...-last: {{first, first + 1}, ..., {last - 1, last}}. */
+    public static int[][] chain(int first, int last) {
+        int[][] e = new int[Math.max(0, last - first)][];
+        for (int i = 0; i < e.length; i++) e[i] = new int[] {first + i, first + i + 1};
+        return e;
+    }
+
+    /** Edges of a cycle 0 → 1 → ... → (n-1) → 0. */
+    public static int[][] ring(int n) {
+        int[][] e = new int[n][];
+        for (int i = 0; i < n; i++) e[i] = new int[] {i, (i + 1) % n};
+        return e;
+    }
+
     // ---------------------------------------------------------------- internals
 
     private interface Matcher {
         boolean matches(Object got);
     }
 
+    /** Per-check time limit. Big "stress" inputs only pass with the intended time complexity. */
+    public static long timeLimitMs = 3000;
+
     private static void run(Supplier<?> actual, String name, Matcher matcher, Object expected) {
         Object got;
+        // Run on a daemon thread with a big stack: deep (but correct) recursion doesn't StackOverflow,
+        // and an infinite loop / exponential solution shows up as ⏱ TLE instead of hanging the whole run.
+        java.util.concurrent.CompletableFuture<Object> result = new java.util.concurrent.CompletableFuture<>();
+        Thread th = new Thread(null, () -> {
+            try {
+                result.complete(actual.get());
+            } catch (Throwable t) {
+                result.completeExceptionally(t);
+            }
+        }, "check", 512L * 1024 * 1024);
+        th.setDaemon(true);
+        th.start();
         try {
-            got = actual.get();
-        } catch (Throwable t) {
+            got = result.get(timeLimitMs, java.util.concurrent.TimeUnit.MILLISECONDS);
+        } catch (java.util.concurrent.TimeoutException e) {
             failed++;
             System.out.println("❌ " + name);
-            System.out.println("     threw:    " + t);
+            System.out.println("     ⏱ TLE: no answer within " + timeLimitMs + " ms (infinite loop, or too slow for this input)");
+            return;
+        } catch (Throwable t) {
+            Throwable cause = t instanceof java.util.concurrent.ExecutionException && t.getCause() != null ? t.getCause() : t;
+            failed++;
+            System.out.println("❌ " + name);
+            System.out.println("     threw:    " + cause);
             return;
         }
         if (matcher.matches(got)) {

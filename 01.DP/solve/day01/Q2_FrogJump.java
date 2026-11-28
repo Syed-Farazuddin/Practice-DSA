@@ -13,7 +13,19 @@ import static common.Check.*;
  * A frog starts on stair 0 and wants to reach stair n-1. From stair i it can jump to i+1 or i+2. A
  * jump from i to j costs |heights[i] - heights[j]|. Return the minimum total cost.
  *
- * Example: heights = [10, 20, 30, 10] → 20 (jump 0→1 costs 10, then 1→3 costs 10).
+ * Example 1:
+ *   Input:  heights = [10,20,30,10]
+ *   Output: 20
+ *   Why:    0→1 costs 10, then 1→3 costs |20-10| = 10. Total 20.
+ *
+ * Example 2:
+ *   Input:  heights = [10,50,10]
+ *   Output: 0
+ *   Why:    Jump 0→2 directly: |10-10| = 0. Going through stair 1 would cost 80.
+ *
+ * Constraints:
+ *   - 1 <= n <= 100000
+ *   - 0 <= heights[i] <= 10000
  *
  * Solve it 4 times, one method per step: recursion → memoization → tabulation → space optimized.
  * Each step has its own tests below. See ../../study/02-recursion-to-space-optimized.md.
@@ -103,20 +115,55 @@ public class Q2_FrogJump {
         var s = new Q2_FrogJump();
         System.out.println("\n— Step 1 · Recursion —");
         check(() -> s.minCostRecursive(new int[] {10, 20, 30, 10}), 20, "[10,20,30,10]");
+        check(() -> s.minCostRecursive(new int[] {10, 50, 10}), 0, "[10,50,10]");
         check(() -> s.minCostRecursive(new int[] {7, 4, 4, 2, 6, 6, 3, 4}), 7, "[7,4,4,2,6,6,3,4]");
-        check(() -> s.minCostRecursive(new int[] {5}), 0, "one stair");
+        check(() -> s.minCostRecursive(new int[] {5}), 0, "one stair: already there, cost 0");
+        check(() -> s.minCostRecursive(new int[] {5, 9}), 4, "two stairs: one jump");
+        check(() -> s.minCostRecursive(new int[] {3, 3, 3, 3, 3}), 0, "all heights equal → 0");
+        check(() -> s.minCostRecursive(new int[] {30, 10, 60, 10, 60, 50}), 40, "[30,10,60,10,60,50] → 40");
+        check(() -> s.minCostRecursive(new int[] {1, 2, 3, 4, 5, 6}), 5, "strictly increasing");
+        check(() -> s.minCostRecursive(new int[] {0, 10000, 0, 10000, 0}), 0, "zig-zag: skipping every other stair is free");
+        check(() -> s.minCostRecursive(new int[] {10000, 0}), 10000, "max height difference");
+        check(() -> s.minCostRecursive(rand(25, 0, 100, 7)), 409, "25 random stairs");
         System.out.println("\n— Step 2 · Memoization (top-down) —");
         check(() -> s.minCostMemo(new int[] {10, 20, 30, 10}), 20, "[10,20,30,10]");
+        check(() -> s.minCostMemo(new int[] {10, 50, 10}), 0, "[10,50,10]");
         check(() -> s.minCostMemo(new int[] {7, 4, 4, 2, 6, 6, 3, 4}), 7, "[7,4,4,2,6,6,3,4]");
-        check(() -> s.minCostMemo(new int[] {5}), 0, "one stair");
+        check(() -> s.minCostMemo(new int[] {5}), 0, "one stair: already there, cost 0");
+        check(() -> s.minCostMemo(new int[] {5, 9}), 4, "two stairs: one jump");
+        check(() -> s.minCostMemo(new int[] {3, 3, 3, 3, 3}), 0, "all heights equal → 0");
+        check(() -> s.minCostMemo(new int[] {30, 10, 60, 10, 60, 50}), 40, "[30,10,60,10,60,50] → 40");
+        check(() -> s.minCostMemo(new int[] {1, 2, 3, 4, 5, 6}), 5, "strictly increasing");
+        check(() -> s.minCostMemo(new int[] {0, 10000, 0, 10000, 0}), 0, "zig-zag: skipping every other stair is free");
+        check(() -> s.minCostMemo(new int[] {10000, 0}), 10000, "max height difference");
+        check(() -> s.minCostMemo(rand(25, 0, 100, 7)), 409, "25 random stairs");
+        check(() -> s.minCostMemo(rand(100000, 0, 10000, 42)), 116811014, "100000 stairs (needs O(n))");
         System.out.println("\n— Step 3 · Tabulation (bottom-up) —");
         check(() -> s.minCostTabulation(new int[] {10, 20, 30, 10}), 20, "[10,20,30,10]");
+        check(() -> s.minCostTabulation(new int[] {10, 50, 10}), 0, "[10,50,10]");
         check(() -> s.minCostTabulation(new int[] {7, 4, 4, 2, 6, 6, 3, 4}), 7, "[7,4,4,2,6,6,3,4]");
-        check(() -> s.minCostTabulation(new int[] {5}), 0, "one stair");
+        check(() -> s.minCostTabulation(new int[] {5}), 0, "one stair: already there, cost 0");
+        check(() -> s.minCostTabulation(new int[] {5, 9}), 4, "two stairs: one jump");
+        check(() -> s.minCostTabulation(new int[] {3, 3, 3, 3, 3}), 0, "all heights equal → 0");
+        check(() -> s.minCostTabulation(new int[] {30, 10, 60, 10, 60, 50}), 40, "[30,10,60,10,60,50] → 40");
+        check(() -> s.minCostTabulation(new int[] {1, 2, 3, 4, 5, 6}), 5, "strictly increasing");
+        check(() -> s.minCostTabulation(new int[] {0, 10000, 0, 10000, 0}), 0, "zig-zag: skipping every other stair is free");
+        check(() -> s.minCostTabulation(new int[] {10000, 0}), 10000, "max height difference");
+        check(() -> s.minCostTabulation(rand(25, 0, 100, 7)), 409, "25 random stairs");
+        check(() -> s.minCostTabulation(rand(100000, 0, 10000, 42)), 116811014, "100000 stairs (needs O(n))");
         System.out.println("\n— Step 4 · Space optimization —");
         check(() -> s.minCostSpaceOptimized(new int[] {10, 20, 30, 10}), 20, "[10,20,30,10]");
+        check(() -> s.minCostSpaceOptimized(new int[] {10, 50, 10}), 0, "[10,50,10]");
         check(() -> s.minCostSpaceOptimized(new int[] {7, 4, 4, 2, 6, 6, 3, 4}), 7, "[7,4,4,2,6,6,3,4]");
-        check(() -> s.minCostSpaceOptimized(new int[] {5}), 0, "one stair");
+        check(() -> s.minCostSpaceOptimized(new int[] {5}), 0, "one stair: already there, cost 0");
+        check(() -> s.minCostSpaceOptimized(new int[] {5, 9}), 4, "two stairs: one jump");
+        check(() -> s.minCostSpaceOptimized(new int[] {3, 3, 3, 3, 3}), 0, "all heights equal → 0");
+        check(() -> s.minCostSpaceOptimized(new int[] {30, 10, 60, 10, 60, 50}), 40, "[30,10,60,10,60,50] → 40");
+        check(() -> s.minCostSpaceOptimized(new int[] {1, 2, 3, 4, 5, 6}), 5, "strictly increasing");
+        check(() -> s.minCostSpaceOptimized(new int[] {0, 10000, 0, 10000, 0}), 0, "zig-zag: skipping every other stair is free");
+        check(() -> s.minCostSpaceOptimized(new int[] {10000, 0}), 10000, "max height difference");
+        check(() -> s.minCostSpaceOptimized(rand(25, 0, 100, 7)), 409, "25 random stairs");
+        check(() -> s.minCostSpaceOptimized(rand(100000, 0, 10000, 42)), 116811014, "100000 stairs (needs O(n))");
         summary();
     }
 }
