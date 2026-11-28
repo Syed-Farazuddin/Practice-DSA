@@ -42,21 +42,21 @@ public class RangeSumQueryMutable {
     // ---------------------------------------------------------- tests: click the green ▶ next to main
 
     public static void main(String[] args) {
-        System.out.println("\n— LeetCode example —");
+        Check.section("LeetCode example");
         {
             var arr = new RangeSumQueryMutable(new int[] {1, 3, 5});
             check(() -> arr.sumRange(0, 2), 9, "sumRange(0, 2) → 9");
             arr.update(1, 2);
             check(() -> arr.sumRange(0, 2), 8, "sumRange(0, 2) → 8");
         }
-        System.out.println("\n— single element —");
+        Check.section("single element");
         {
             var arr = new RangeSumQueryMutable(new int[] {7});
             check(() -> arr.sumRange(0, 0), 7, "sumRange(0, 0) → 7");
             arr.update(0, -3);
             check(() -> arr.sumRange(0, 0), -3, "sumRange(0, 0) → -3");
         }
-        System.out.println("\n— negatives and zero —");
+        Check.section("negatives and zero");
         {
             var arr = new RangeSumQueryMutable(new int[] {-2, 0, 3, -5, 2, -1});
             check(() -> arr.sumRange(0, 2), 1, "sumRange(0, 2) → 1");
@@ -66,7 +66,7 @@ public class RangeSumQueryMutable {
             check(() -> arr.sumRange(2, 5), 9, "sumRange(2, 5) → 9");
             check(() -> arr.sumRange(3, 3), 5, "sumRange(3, 3) → 5");
         }
-        System.out.println("\n— update the same index twice —");
+        Check.section("update the same index twice");
         {
             var arr = new RangeSumQueryMutable(new int[] {1, 2, 3, 4});
             arr.update(2, 10);
@@ -74,7 +74,7 @@ public class RangeSumQueryMutable {
             check(() -> arr.sumRange(0, 3), 7, "sumRange(0, 3) → 7");
             check(() -> arr.sumRange(2, 2), 0, "sumRange(2, 2) → 0");
         }
-        System.out.println("\n— first and last index —");
+        Check.section("first and last index");
         {
             var arr = new RangeSumQueryMutable(new int[] {5, 5, 5, 5, 5});
             arr.update(0, 1);
@@ -84,7 +84,7 @@ public class RangeSumQueryMutable {
             check(() -> arr.sumRange(0, 4), 25, "sumRange(0, 4) → 25");
             check(() -> arr.sumRange(1, 3), 15, "sumRange(1, 3) → 15");
         }
-        System.out.println("\n— big values —");
+        Check.section("big values");
         {
             var arr = new RangeSumQueryMutable(new int[] {100, -100, 100, -100});
             check(() -> arr.sumRange(0, 3), 0, "sumRange(0, 3) → 0");

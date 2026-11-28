@@ -6,13 +6,44 @@ import java.util.function.Supplier;
 /**
  * Tiny test runner used by every question file.
  *
- * Each check runs your code, compares the answer and prints ✅ or ❌.
- * An exception in your code is reported as ❌ for that case only; the other cases still run.
+ * Each check runs your code, compares the answer and prints PASS (green) or FAIL (red).
+ * Plain text, not emoji: IntelliJ's console on Linux can't draw color emoji and shows them as blanks.
+ * An exception in your code is reported as FAIL for that case only; the other cases still run.
  */
 public final class Check {
 
     static int passed; // package-private: Judge adds its results here too, so summary() counts both
     static int failed;
+    static final List<String> failedNames = new ArrayList<>(); // listed again by summary()
+
+    /** ANSI colors work in IntelliJ's Run window and in terminals. Set the env var NO_COLOR=1 to turn them off. */
+    static final boolean COLOR = System.getenv("NO_COLOR") == null;
+
+    static String green(String s) {
+        return COLOR ? "\u001B[32m" + s + "\u001B[0m" : s;
+    }
+
+    static String red(String s) {
+        return COLOR ? "\u001B[31m" + s + "\u001B[0m" : s;
+    }
+
+    static final String PASS = green("PASS");
+    static final String FAIL = red("FAIL");
+
+    static String section = ""; // current "— Step 2 · Memoization —" header, so the summary can say where a case failed
+
+    /** Prints a header like "— Step 2 · Memoization —" above the next group of checks. */
+    public static void section(String title) {
+        section = title;
+        System.out.println("\n— " + title + " —");
+    }
+
+    /** Counts a failure and prints its FAIL line. */
+    static void recordFail(String name) {
+        failed++;
+        failedNames.add(section.isEmpty() ? name : section + "  →  " + name);
+        System.out.println(FAIL + "  " + name);
+    }
 
     private Check() {}
 
@@ -53,12 +84,16 @@ public final class Check {
         int total = passed + failed;
         System.out.println();
         if (failed == 0 && total > 0) {
-            System.out.println("🎉 " + passed + "/" + total + " passed. Solved! Tick it off in PLAN.md.");
+            System.out.println(green("ALL PASSED " + passed + "/" + total + ". Solved! Tick it off in PLAN.md."));
         } else {
-            System.out.println("💪 " + passed + "/" + total + " passed. Keep going.");
+            System.out.println(red(failed + " FAILED") + ", " + passed + "/" + total + " passed. Keep going.");
+            System.out.println("Failed cases:");
+            for (String n : failedNames) System.out.println("  " + FAIL + "  " + n);
         }
         passed = 0;
         failed = 0;
+        failedNames.clear();
+        section = "";
     }
 
     // ---------------------------------------------------------------- builders for test inputs
@@ -172,7 +207,7 @@ public final class Check {
     private static void run(Supplier<?> actual, String name, Matcher matcher, Object expected) {
         Object got;
         // Run on a daemon thread with a big stack: deep (but correct) recursion doesn't StackOverflow,
-        // and an infinite loop / exponential solution shows up as ⏱ TLE instead of hanging the whole run.
+        // and an infinite loop / exponential solution shows up as TLE instead of hanging the whole run.
         java.util.concurrent.CompletableFuture<Object> result = new java.util.concurrent.CompletableFuture<>();
         Thread th = new Thread(null, () -> {
             try {
@@ -186,25 +221,22 @@ public final class Check {
         try {
             got = result.get(timeLimitMs, java.util.concurrent.TimeUnit.MILLISECONDS);
         } catch (java.util.concurrent.TimeoutException e) {
-            failed++;
-            System.out.println("❌ " + name);
-            System.out.println("     ⏱ TLE: no answer within " + timeLimitMs + " ms (infinite loop, or too slow for this input)");
+            recordFail(name);
+            System.out.println("      TLE: no answer within " + timeLimitMs + " ms (infinite loop, or too slow for this input)");
             return;
         } catch (Throwable t) {
             Throwable cause = t instanceof java.util.concurrent.ExecutionException && t.getCause() != null ? t.getCause() : t;
-            failed++;
-            System.out.println("❌ " + name);
-            System.out.println("     threw:    " + cause);
+            recordFail(name);
+            System.out.println("      threw:    " + cause);
             return;
         }
         if (matcher.matches(got)) {
             passed++;
-            System.out.println("✅ " + name);
+            System.out.println(PASS + "  " + name);
         } else {
-            failed++;
-            System.out.println("❌ " + name);
-            System.out.println("     expected: " + show(expected));
-            System.out.println("     got:      " + show(got));
+            recordFail(name);
+            System.out.println("      expected: " + show(expected));
+            System.out.println("      got:      " + show(got));
         }
     }
 

@@ -113,7 +113,7 @@ public class Q2_FrogJump {
 
     public static void main(String[] args) {
         var s = new Q2_FrogJump();
-        System.out.println("\n— Step 1 · Recursion —");
+        Check.section("Step 1 · Recursion");
         check(() -> s.minCostRecursive(new int[] {10, 20, 30, 10}), 20, "[10,20,30,10]");
         check(() -> s.minCostRecursive(new int[] {10, 50, 10}), 0, "[10,50,10]");
         check(() -> s.minCostRecursive(new int[] {7, 4, 4, 2, 6, 6, 3, 4}), 7, "[7,4,4,2,6,6,3,4]");
@@ -125,7 +125,7 @@ public class Q2_FrogJump {
         check(() -> s.minCostRecursive(new int[] {0, 10000, 0, 10000, 0}), 0, "zig-zag: skipping every other stair is free");
         check(() -> s.minCostRecursive(new int[] {10000, 0}), 10000, "max height difference");
         check(() -> s.minCostRecursive(rand(25, 0, 100, 7)), 409, "25 random stairs");
-        System.out.println("\n— Step 2 · Memoization (top-down) —");
+        Check.section("Step 2 · Memoization (top-down)");
         check(() -> s.minCostMemo(new int[] {10, 20, 30, 10}), 20, "[10,20,30,10]");
         check(() -> s.minCostMemo(new int[] {10, 50, 10}), 0, "[10,50,10]");
         check(() -> s.minCostMemo(new int[] {7, 4, 4, 2, 6, 6, 3, 4}), 7, "[7,4,4,2,6,6,3,4]");
@@ -138,7 +138,7 @@ public class Q2_FrogJump {
         check(() -> s.minCostMemo(new int[] {10000, 0}), 10000, "max height difference");
         check(() -> s.minCostMemo(rand(25, 0, 100, 7)), 409, "25 random stairs");
         check(() -> s.minCostMemo(rand(100000, 0, 10000, 42)), 116811014, "100000 stairs (needs O(n))");
-        System.out.println("\n— Step 3 · Tabulation (bottom-up) —");
+        Check.section("Step 3 · Tabulation (bottom-up)");
         check(() -> s.minCostTabulation(new int[] {10, 20, 30, 10}), 20, "[10,20,30,10]");
         check(() -> s.minCostTabulation(new int[] {10, 50, 10}), 0, "[10,50,10]");
         check(() -> s.minCostTabulation(new int[] {7, 4, 4, 2, 6, 6, 3, 4}), 7, "[7,4,4,2,6,6,3,4]");
@@ -151,7 +151,7 @@ public class Q2_FrogJump {
         check(() -> s.minCostTabulation(new int[] {10000, 0}), 10000, "max height difference");
         check(() -> s.minCostTabulation(rand(25, 0, 100, 7)), 409, "25 random stairs");
         check(() -> s.minCostTabulation(rand(100000, 0, 10000, 42)), 116811014, "100000 stairs (needs O(n))");
-        System.out.println("\n— Step 4 · Space optimization —");
+        Check.section("Step 4 · Space optimization");
         check(() -> s.minCostSpaceOptimized(new int[] {10, 20, 30, 10}), 20, "[10,20,30,10]");
         check(() -> s.minCostSpaceOptimized(new int[] {10, 50, 10}), 0, "[10,50,10]");
         check(() -> s.minCostSpaceOptimized(new int[] {7, 4, 4, 2, 6, 6, 3, 4}), 7, "[7,4,4,2,6,6,3,4]");

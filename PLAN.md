@@ -1,8 +1,10 @@
 # 30-Day DSA Plan
 
+> Interview in a week? Follow [`SPRINT.md`](SPRINT.md) first: 7 days, ~45 must-know problems from this plan.
+
 Topics run **hardest → easiest** (DP first, arrays last). Inside every topic, questions run **easiest → hardest**, so each topic starts with a warm-up and ends at interview level.
 
-133 problems over 26 days, then 4 days of mock interviews. Tick each box when its file prints 🎉.
+133 problems over 26 days, then 4 days of mock interviews. Tick each box when its file prints `ALL PASSED`.
 
 ## Daily routine (about 5 hours)
 

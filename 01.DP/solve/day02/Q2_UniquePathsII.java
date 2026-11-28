@@ -55,7 +55,7 @@ public class Q2_UniquePathsII {
 
     public static void main(String[] args) {
         var s = new Q2_UniquePathsII();
-        System.out.println("\n— Step 1 · Recursion —");
+        Check.section("Step 1 · Recursion");
         check(() -> s.uniquePathsWithObstaclesRecursive(new int[][] {{0, 0, 0}, {0, 1, 0}, {0, 0, 0}}),
                 2, "obstacle in the middle");
         check(() -> s.uniquePathsWithObstaclesRecursive(new int[][] {{0, 1}, {0, 0}}), 1, "2 x 2");
@@ -71,7 +71,7 @@ public class Q2_UniquePathsII {
                 1, "wall forces the path right");
         check(() -> s.uniquePathsWithObstaclesRecursive(new int[][] {{0, 0, 0, 0}, {0, 1, 0, 0}, {0, 0, 0, 1}, {1, 0, 0, 0}}),
                 3, "4 x 4 scattered obstacles");
-        System.out.println("\n— Step 2 · Memoization (top-down) —");
+        Check.section("Step 2 · Memoization (top-down)");
         check(() -> s.uniquePathsWithObstaclesMemo(new int[][] {{0, 0, 0}, {0, 1, 0}, {0, 0, 0}}), 2, "obstacle in the middle");
         check(() -> s.uniquePathsWithObstaclesMemo(new int[][] {{0, 1}, {0, 0}}), 1, "2 x 2");
         check(() -> s.uniquePathsWithObstaclesMemo(new int[][] {{1}}), 0, "start is blocked");
@@ -88,7 +88,7 @@ public class Q2_UniquePathsII {
                 3, "4 x 4 scattered obstacles");
         check(() -> s.uniquePathsWithObstaclesMemo(new int[][] {{0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}),
                 705432, "12 x 12 no obstacles");
-        System.out.println("\n— Step 3 · Tabulation (bottom-up) —");
+        Check.section("Step 3 · Tabulation (bottom-up)");
         check(() -> s.uniquePathsWithObstaclesTabulation(new int[][] {{0, 0, 0}, {0, 1, 0}, {0, 0, 0}}),
                 2, "obstacle in the middle");
         check(() -> s.uniquePathsWithObstaclesTabulation(new int[][] {{0, 1}, {0, 0}}), 1, "2 x 2");
@@ -106,7 +106,7 @@ public class Q2_UniquePathsII {
                 3, "4 x 4 scattered obstacles");
         check(() -> s.uniquePathsWithObstaclesTabulation(new int[][] {{0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}),
                 705432, "12 x 12 no obstacles");
-        System.out.println("\n— Step 4 · Space optimization —");
+        Check.section("Step 4 · Space optimization");
         check(() -> s.uniquePathsWithObstaclesSpaceOptimized(new int[][] {{0, 0, 0}, {0, 1, 0}, {0, 0, 0}}),
                 2, "obstacle in the middle");
         check(() -> s.uniquePathsWithObstaclesSpaceOptimized(new int[][] {{0, 1}, {0, 0}}), 1, "2 x 2");

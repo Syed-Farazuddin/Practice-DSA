@@ -62,7 +62,7 @@ public class Q4_CoinChange {
 
     public static void main(String[] args) {
         var s = new Q4_CoinChange();
-        System.out.println("\n— Step 1 · Recursion —");
+        Check.section("Step 1 · Recursion");
         check(() -> s.coinChangeRecursive(new int[] {1, 2, 5}, 11), 3, "11 = 5 + 5 + 1");
         check(() -> s.coinChangeRecursive(new int[] {2}, 3), -1, "impossible");
         check(() -> s.coinChangeRecursive(new int[] {1}, 0), 0, "amount 0");
@@ -77,7 +77,7 @@ public class Q4_CoinChange {
         check(() -> s.coinChangeRecursive(new int[] {2147483647}, 2), -1, "coin near Integer.MAX_VALUE (watch for overflow)");
         check(() -> s.coinChangeRecursive(new int[] {1, 2147483647}, 2), 2, "huge coin plus 1s");
         check(() -> s.coinChangeRecursive(new int[] {1, 2, 5}, 100), 20, "amount 100");
-        System.out.println("\n— Step 2 · Memoization (top-down) —");
+        Check.section("Step 2 · Memoization (top-down)");
         check(() -> s.coinChangeMemo(new int[] {1, 2, 5}, 11), 3, "11 = 5 + 5 + 1");
         check(() -> s.coinChangeMemo(new int[] {2}, 3), -1, "impossible");
         check(() -> s.coinChangeMemo(new int[] {1}, 0), 0, "amount 0");
@@ -94,7 +94,7 @@ public class Q4_CoinChange {
         check(() -> s.coinChangeMemo(new int[] {1, 2, 5}, 100), 20, "amount 100");
         check(() -> s.coinChangeMemo(new int[] {1, 2, 5}, 10000), 2000, "amount 10000 (plain recursion is far too slow)");
         check(() -> s.coinChangeMemo(new int[] {3, 7, 405, 436}, 8839), 25, "[3,7,405,436], amount 8839");
-        System.out.println("\n— Step 3 · Tabulation (bottom-up) —");
+        Check.section("Step 3 · Tabulation (bottom-up)");
         check(() -> s.coinChangeTabulation(new int[] {1, 2, 5}, 11), 3, "11 = 5 + 5 + 1");
         check(() -> s.coinChangeTabulation(new int[] {2}, 3), -1, "impossible");
         check(() -> s.coinChangeTabulation(new int[] {1}, 0), 0, "amount 0");
@@ -111,7 +111,7 @@ public class Q4_CoinChange {
         check(() -> s.coinChangeTabulation(new int[] {1, 2, 5}, 100), 20, "amount 100");
         check(() -> s.coinChangeTabulation(new int[] {1, 2, 5}, 10000), 2000, "amount 10000 (plain recursion is far too slow)");
         check(() -> s.coinChangeTabulation(new int[] {3, 7, 405, 436}, 8839), 25, "[3,7,405,436], amount 8839");
-        System.out.println("\n— Step 4 · Space optimization —");
+        Check.section("Step 4 · Space optimization");
         check(() -> s.coinChangeSpaceOptimized(new int[] {1, 2, 5}, 11), 3, "11 = 5 + 5 + 1");
         check(() -> s.coinChangeSpaceOptimized(new int[] {2}, 3), -1, "impossible");
         check(() -> s.coinChangeSpaceOptimized(new int[] {1}, 0), 0, "amount 0");

@@ -58,7 +58,7 @@ public class Q3_TargetSum {
 
     public static void main(String[] args) {
         var s = new Q3_TargetSum();
-        System.out.println("\n— Step 1 · Recursion —");
+        Check.section("Step 1 · Recursion");
         check(() -> s.findTargetSumWaysRecursive(new int[] {1, 1, 1, 1, 1}, 3), 5, "five 1s, target 3");
         check(() -> s.findTargetSumWaysRecursive(new int[] {1}, 1), 1, "[1], target 1");
         check(() -> s.findTargetSumWaysRecursive(new int[] {1}, -1), 1, "[1], target -1");
@@ -76,7 +76,7 @@ public class Q3_TargetSum {
                 184756, "twenty 1s, target 0 → C(20, 10)");
         check(() -> s.findTargetSumWaysRecursive(new int[] {50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50}, 100),
                 167960, "twenty 50s, target 100");
-        System.out.println("\n— Step 2 · Memoization (top-down) —");
+        Check.section("Step 2 · Memoization (top-down)");
         check(() -> s.findTargetSumWaysMemo(new int[] {1, 1, 1, 1, 1}, 3), 5, "five 1s, target 3");
         check(() -> s.findTargetSumWaysMemo(new int[] {1}, 1), 1, "[1], target 1");
         check(() -> s.findTargetSumWaysMemo(new int[] {1}, -1), 1, "[1], target -1");
@@ -94,7 +94,7 @@ public class Q3_TargetSum {
                 184756, "twenty 1s, target 0 → C(20, 10)");
         check(() -> s.findTargetSumWaysMemo(new int[] {50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50}, 100),
                 167960, "twenty 50s, target 100");
-        System.out.println("\n— Step 3 · Tabulation (bottom-up) —");
+        Check.section("Step 3 · Tabulation (bottom-up)");
         check(() -> s.findTargetSumWaysTabulation(new int[] {1, 1, 1, 1, 1}, 3), 5, "five 1s, target 3");
         check(() -> s.findTargetSumWaysTabulation(new int[] {1}, 1), 1, "[1], target 1");
         check(() -> s.findTargetSumWaysTabulation(new int[] {1}, -1), 1, "[1], target -1");
@@ -112,7 +112,7 @@ public class Q3_TargetSum {
                 184756, "twenty 1s, target 0 → C(20, 10)");
         check(() -> s.findTargetSumWaysTabulation(new int[] {50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50}, 100),
                 167960, "twenty 50s, target 100");
-        System.out.println("\n— Step 4 · Space optimization —");
+        Check.section("Step 4 · Space optimization");
         check(() -> s.findTargetSumWaysSpaceOptimized(new int[] {1, 1, 1, 1, 1}, 3), 5, "five 1s, target 3");
         check(() -> s.findTargetSumWaysSpaceOptimized(new int[] {1}, 1), 1, "[1], target 1");
         check(() -> s.findTargetSumWaysSpaceOptimized(new int[] {1}, -1), 1, "[1], target -1");

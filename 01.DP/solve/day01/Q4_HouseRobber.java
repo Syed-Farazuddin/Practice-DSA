@@ -103,7 +103,7 @@ public class Q4_HouseRobber {
 
     public static void main(String[] args) {
         var s = new Q4_HouseRobber();
-        System.out.println("\n— Step 1 · Recursion —");
+        Check.section("Step 1 · Recursion");
         check(() -> s.robRecursive(new int[] {1, 2, 3, 1}), 4, "[1,2,3,1]");
         check(() -> s.robRecursive(new int[] {2, 7, 9, 3, 1}), 12, "[2,7,9,3,1]");
         check(() -> s.robRecursive(new int[] {5}), 5, "one house: rob it");
@@ -118,7 +118,7 @@ public class Q4_HouseRobber {
         check(() -> s.robRecursive(new int[] {4, 4, 4, 4}), 8, "all equal, even length");
         check(() -> s.robRecursive(new int[] {400, 0, 400, 0, 400}), 1200, "max values");
         check(() -> s.robRecursive(rand(30, 0, 400, 11)), 3668, "30 random houses");
-        System.out.println("\n— Step 2 · Memoization (top-down) —");
+        Check.section("Step 2 · Memoization (top-down)");
         check(() -> s.robMemo(new int[] {1, 2, 3, 1}), 4, "[1,2,3,1]");
         check(() -> s.robMemo(new int[] {2, 7, 9, 3, 1}), 12, "[2,7,9,3,1]");
         check(() -> s.robMemo(new int[] {5}), 5, "one house: rob it");
@@ -135,7 +135,7 @@ public class Q4_HouseRobber {
         check(() -> s.robMemo(rand(30, 0, 400, 11)), 3668, "30 random houses");
         check(() -> s.robMemo(filled(100, 400)), 20000, "100 houses of 400 (plain recursion is too slow here)");
         check(() -> s.robMemo(rand(100, 0, 400, 9)), 11979, "100 random houses");
-        System.out.println("\n— Step 3 · Tabulation (bottom-up) —");
+        Check.section("Step 3 · Tabulation (bottom-up)");
         check(() -> s.robTabulation(new int[] {1, 2, 3, 1}), 4, "[1,2,3,1]");
         check(() -> s.robTabulation(new int[] {2, 7, 9, 3, 1}), 12, "[2,7,9,3,1]");
         check(() -> s.robTabulation(new int[] {5}), 5, "one house: rob it");
@@ -152,7 +152,7 @@ public class Q4_HouseRobber {
         check(() -> s.robTabulation(rand(30, 0, 400, 11)), 3668, "30 random houses");
         check(() -> s.robTabulation(filled(100, 400)), 20000, "100 houses of 400 (plain recursion is too slow here)");
         check(() -> s.robTabulation(rand(100, 0, 400, 9)), 11979, "100 random houses");
-        System.out.println("\n— Step 4 · Space optimization —");
+        Check.section("Step 4 · Space optimization");
         check(() -> s.robSpaceOptimized(new int[] {1, 2, 3, 1}), 4, "[1,2,3,1]");
         check(() -> s.robSpaceOptimized(new int[] {2, 7, 9, 3, 1}), 12, "[2,7,9,3,1]");
         check(() -> s.robSpaceOptimized(new int[] {5}), 5, "one house: rob it");

@@ -61,7 +61,7 @@ public class Q1_UniquePaths {
 
     public static void main(String[] args) {
         var s = new Q1_UniquePaths();
-        System.out.println("\n— Step 1 · Recursion —");
+        Check.section("Step 1 · Recursion");
         check(() -> s.uniquePathsRecursive(3, 7), 28, "3 x 7");
         check(() -> s.uniquePathsRecursive(3, 2), 3, "3 x 2");
         check(() -> s.uniquePathsRecursive(1, 1), 1, "1 x 1: already at the goal");
@@ -71,7 +71,7 @@ public class Q1_UniquePaths {
         check(() -> s.uniquePathsRecursive(3, 3), 6, "3 x 3");
         check(() -> s.uniquePathsRecursive(7, 3), 28, "7 x 3 (same as 3 x 7)");
         check(() -> s.uniquePathsRecursive(10, 10), 48620, "10 x 10");
-        System.out.println("\n— Step 2 · Memoization (top-down) —");
+        Check.section("Step 2 · Memoization (top-down)");
         check(() -> s.uniquePathsMemo(3, 7), 28, "3 x 7");
         check(() -> s.uniquePathsMemo(3, 2), 3, "3 x 2");
         check(() -> s.uniquePathsMemo(1, 1), 1, "1 x 1: already at the goal");
@@ -84,7 +84,7 @@ public class Q1_UniquePaths {
         check(() -> s.uniquePathsMemo(23, 12), 193536720, "23 x 12");
         check(() -> s.uniquePathsMemo(17, 18), 1166803110, "17 x 18 (answer close to 2 * 10^9)");
         check(() -> s.uniquePathsMemo(100, 1), 1, "100 x 1");
-        System.out.println("\n— Step 3 · Tabulation (bottom-up) —");
+        Check.section("Step 3 · Tabulation (bottom-up)");
         check(() -> s.uniquePathsTabulation(3, 7), 28, "3 x 7");
         check(() -> s.uniquePathsTabulation(3, 2), 3, "3 x 2");
         check(() -> s.uniquePathsTabulation(1, 1), 1, "1 x 1: already at the goal");
@@ -97,7 +97,7 @@ public class Q1_UniquePaths {
         check(() -> s.uniquePathsTabulation(23, 12), 193536720, "23 x 12");
         check(() -> s.uniquePathsTabulation(17, 18), 1166803110, "17 x 18 (answer close to 2 * 10^9)");
         check(() -> s.uniquePathsTabulation(100, 1), 1, "100 x 1");
-        System.out.println("\n— Step 4 · Space optimization —");
+        Check.section("Step 4 · Space optimization");
         check(() -> s.uniquePathsSpaceOptimized(3, 7), 28, "3 x 7");
         check(() -> s.uniquePathsSpaceOptimized(3, 2), 3, "3 x 2");
         check(() -> s.uniquePathsSpaceOptimized(1, 1), 1, "1 x 1: already at the goal");

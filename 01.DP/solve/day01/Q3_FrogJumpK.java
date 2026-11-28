@@ -125,7 +125,7 @@ public class Q3_FrogJumpK {
 
     public static void main(String[] args) {
         var s = new Q3_FrogJumpK();
-        System.out.println("\n— Step 1 · Recursion —");
+        Check.section("Step 1 · Recursion");
         check(() -> s.minCostRecursive(new int[] {10, 30, 40, 50, 20}, 3), 30, "[10,30,40,50,20], 3");
         check(() -> s.minCostRecursive(new int[] {10, 20, 10}, 1), 20, "[10,20,10], 1");
         check(() -> s.minCostRecursive(new int[] {5}, 3), 0, "one stair → 0");
@@ -137,7 +137,7 @@ public class Q3_FrogJumpK {
         check(() -> s.minCostRecursive(new int[] {1, 5, 1, 5, 1, 5, 1}, 1), 24, "k = 1 zig-zag: pay every step");
         check(() -> s.minCostRecursive(new int[] {1, 5, 1, 5, 1, 5, 1}, 2), 0, "k = 2 zig-zag: hop over every peak");
         check(() -> s.minCostRecursive(rand(20, 1, 100, 3), 3), 197, "20 random stairs, k = 3");
-        System.out.println("\n— Step 2 · Memoization (top-down) —");
+        Check.section("Step 2 · Memoization (top-down)");
         check(() -> s.minCostMemo(new int[] {10, 30, 40, 50, 20}, 3), 30, "[10,30,40,50,20], 3");
         check(() -> s.minCostMemo(new int[] {10, 20, 10}, 1), 20, "[10,20,10], 1");
         check(() -> s.minCostMemo(new int[] {5}, 3), 0, "one stair → 0");
@@ -150,7 +150,7 @@ public class Q3_FrogJumpK {
         check(() -> s.minCostMemo(new int[] {1, 5, 1, 5, 1, 5, 1}, 2), 0, "k = 2 zig-zag: hop over every peak");
         check(() -> s.minCostMemo(rand(20, 1, 100, 3), 3), 197, "20 random stairs, k = 3");
         check(() -> s.minCostMemo(rand(10000, 1, 10000, 5), 100), 7981, "10000 stairs, k = 100");
-        System.out.println("\n— Step 3 · Tabulation (bottom-up) —");
+        Check.section("Step 3 · Tabulation (bottom-up)");
         check(() -> s.minCostTabulation(new int[] {10, 30, 40, 50, 20}, 3), 30, "[10,30,40,50,20], 3");
         check(() -> s.minCostTabulation(new int[] {10, 20, 10}, 1), 20, "[10,20,10], 1");
         check(() -> s.minCostTabulation(new int[] {5}, 3), 0, "one stair → 0");
@@ -163,7 +163,7 @@ public class Q3_FrogJumpK {
         check(() -> s.minCostTabulation(new int[] {1, 5, 1, 5, 1, 5, 1}, 2), 0, "k = 2 zig-zag: hop over every peak");
         check(() -> s.minCostTabulation(rand(20, 1, 100, 3), 3), 197, "20 random stairs, k = 3");
         check(() -> s.minCostTabulation(rand(10000, 1, 10000, 5), 100), 7981, "10000 stairs, k = 100");
-        System.out.println("\n— Step 4 · Space optimization —");
+        Check.section("Step 4 · Space optimization");
         check(() -> s.minCostSpaceOptimized(new int[] {10, 30, 40, 50, 20}, 3), 30, "[10,30,40,50,20], 3");
         check(() -> s.minCostSpaceOptimized(new int[] {10, 20, 10}, 1), 20, "[10,20,10], 1");
         check(() -> s.minCostSpaceOptimized(new int[] {5}, 3), 0, "one stair → 0");

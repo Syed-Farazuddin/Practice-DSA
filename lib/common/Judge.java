@@ -37,7 +37,7 @@ import java.util.concurrent.*;
  *       use {@code .checkArg(i)} for a different argument.</li>
  *   <li>TreeNode/ListNode answers compare by value: expect {@code List.of(1, 2, 3)}, {@code ListNode.of(1, 2, 3)},
  *       or just a number when the answer is a single node (LCA).</li>
- *   <li>Every case has a time limit (2s default) so an infinite loop shows up as ⏱ TLE instead of hanging.</li>
+ *   <li>Every case has a time limit (2s default) so an infinite loop shows up as TLE instead of hanging.</li>
  *   <li>Calls run on a thread with a big stack, so deep recursion doesn't StackOverflow on normal inputs.</li>
  * </ul>
  */
@@ -229,7 +229,7 @@ public final class Judge {
 
         private Row runMethod(Method m, Case[] cases) {
             Row row = new Row(m.getName());
-            System.out.println("\n— " + m.getName() + " —");
+            Check.section(m.getName());
             for (int i = 0; i < cases.length; i++) {
                 Case c = cases[i];
                 String label = c.name != null ? c.name : "case " + (i + 1) + ": " + showArgs(c.inputs);
@@ -237,7 +237,7 @@ public final class Judge {
                 Outcome o = invoke(solution, m, args, timeoutMs);
                 row.nanos += o.nanos;
                 if (o.timedOut) {
-                    fail(row, label, "⏱ TLE: no answer within " + timeoutMs + " ms (infinite loop, or too slow)", c);
+                    fail(row, label, "TLE: no answer within " + timeoutMs + " ms (infinite loop, or too slow)", c);
                     continue;
                 }
                 if (o.error != null) {
@@ -253,7 +253,7 @@ public final class Judge {
                 if (matches(got, c.expected, mode)) {
                     row.passed++;
                     Check.passed++;
-                    System.out.println("✅ " + label + timing(o.nanos));
+                    System.out.println(Check.PASS + "  " + label + timing(o.nanos));
                 } else {
                     fail(row, label, "expected: " + show(normalize(c.expected)) + "\n     got:      " + show(normalize(got)), c);
                 }
@@ -263,8 +263,7 @@ public final class Judge {
 
         private static void fail(Row row, String label, String detail, Case c) {
             row.failed++;
-            Check.failed++;
-            System.out.println("❌ " + label);
+            Check.recordFail(label);
             if (c.name != null) System.out.println("     input:    " + showArgs(c.inputs));
             System.out.println("     " + detail);
         }
@@ -298,13 +297,14 @@ public final class Judge {
             throw new IllegalArgumentException("ops, args and outs must be the same length: "
                     + ops.length + ", " + args.length + ", " + outs.length);
         }
-        System.out.println("\n— " + cls.getSimpleName() + " —");
+        Check.section(cls.getSimpleName());
         Object obj;
         try {
             obj = construct(cls, args[0]);
         } catch (Throwable t) {
             Check.failed++;
-            System.out.println("❌ " + ops[0] + showArgs(args[0]) + "\n     threw:    " + rootCause(t));
+            Check.failedNames.add(cls.getSimpleName() + "  →  " + ops[0] + showArgs(args[0]));
+            System.out.println(Check.FAIL + "  " + ops[0] + showArgs(args[0]) + "\n     threw:    " + rootCause(t));
             return;
         }
         int passed = 0, failed = 0;
@@ -314,19 +314,22 @@ public final class Judge {
             Method m = findMethod(cls, ops[i], args[i]);
             if (m == null) {
                 failed++;
-                System.out.println("❌ " + call + "\n     no public method " + ops[i] + "(" + typeList(args[i]) + ")");
+                Check.failedNames.add(cls.getSimpleName() + "  →  " + call);
+                System.out.println(Check.FAIL + "  " + call + "\n     no public method " + ops[i] + "(" + typeList(args[i]) + ")");
                 continue;
             }
             Outcome o = invoke(obj, m, coerce(m, deepCopy(args[i])), 2000);
             nanos += o.nanos;
             if (o.timedOut) {
                 failed++;
-                System.out.println("❌ " + call + "\n     ⏱ TLE");
+                Check.failedNames.add(cls.getSimpleName() + "  →  " + call);
+                System.out.println(Check.FAIL + "  " + call + "\n     TLE");
                 break; // the object may be in a broken state; stop here
             }
             if (o.error != null) {
                 failed++;
-                System.out.println("❌ " + call + "\n     threw:    " + o.error);
+                Check.failedNames.add(cls.getSimpleName() + "  →  " + call);
+                System.out.println(Check.FAIL + "  " + call + "\n     threw:    " + o.error);
                 continue;
             }
             Object expected = outs[i];
@@ -336,10 +339,11 @@ public final class Judge {
                     : matches(emptyIfNullNode(o.value, m.getReturnType()), expected, mode);
             if (ok) {
                 passed++;
-                System.out.println("✅ " + call + (m.getReturnType() == void.class ? "" : " → " + show(normalize(o.value))));
+                System.out.println(Check.PASS + "  " + call + (m.getReturnType() == void.class ? "" : " → " + show(normalize(o.value))));
             } else {
                 failed++;
-                System.out.println("❌ " + call + "\n     expected: " + show(normalize(expected))
+                Check.failedNames.add(cls.getSimpleName() + "  →  " + call);
+                System.out.println(Check.FAIL + "  " + call + "\n     expected: " + show(normalize(expected))
                         + "\n     got:      " + show(normalize(o.value)));
             }
         }
@@ -378,10 +382,10 @@ public final class Judge {
             p += r.passed;
             t += total;
             System.out.printf("  %-" + w + "s   %-9s %-6s %s%n", r.method, r.passed + "/" + total,
-                    r.failed == 0 ? "✅" : "❌", formatNanos(r.nanos));
+                    r.failed == 0 ? Check.green("PASS  ") : Check.red("FAIL  "), formatNanos(r.nanos));
         }
         System.out.println(line);
-        System.out.println(p == t ? "  🎉 All " + t + " passed." : "  💪 " + p + "/" + t + " passed. Keep going.");
+        System.out.println(p == t ? Check.green("  All " + t + " passed.") : "  " + Check.red((t - p) + " failed") + ", " + p + "/" + t + " passed. Keep going.");
         System.out.println(line);
     }
 

@@ -58,7 +58,7 @@ public class Q4_Triangle {
 
     public static void main(String[] args) {
         var s = new Q4_Triangle();
-        System.out.println("\n— Step 1 · Recursion —");
+        Check.section("Step 1 · Recursion");
         check(() -> s.minimumTotalRecursive(lists(new int[][] {{2}, {3, 4}, {6, 5, 7}, {4, 1, 8, 3}})), 11, "4 rows");
         check(() -> s.minimumTotalRecursive(lists(new int[][] {{-10}})), -10, "1 row");
         check(() -> s.minimumTotalRecursive(lists(new int[][] {{1}, {2, 3}})), 3, "2 rows: pick the smaller child");
@@ -71,7 +71,7 @@ public class Q4_Triangle {
         check(() -> s.minimumTotalRecursive(lists(new int[][] {{1}, {100, 1}, {100, 100, 1}, {100, 100, 100, 1}})),
                 4, "always step right");
         check(() -> s.minimumTotalRecursive(lists(new int[][] {{5}, {-4, 9}, {3, -8, 2}, {1, 6, -7, 4}})), -14, "mixed signs");
-        System.out.println("\n— Step 2 · Memoization (top-down) —");
+        Check.section("Step 2 · Memoization (top-down)");
         check(() -> s.minimumTotalMemo(lists(new int[][] {{2}, {3, 4}, {6, 5, 7}, {4, 1, 8, 3}})), 11, "4 rows");
         check(() -> s.minimumTotalMemo(lists(new int[][] {{-10}})), -10, "1 row");
         check(() -> s.minimumTotalMemo(lists(new int[][] {{1}, {2, 3}})), 3, "2 rows: pick the smaller child");
@@ -86,7 +86,7 @@ public class Q4_Triangle {
         check(() -> s.minimumTotalMemo(lists(new int[][] {{5}, {-4, 9}, {3, -8, 2}, {1, 6, -7, 4}})), -14, "mixed signs");
         check(() -> s.minimumTotalMemo(lists(new int[][] {{-20}, {11, -13}, {1, 18, -6}, {-9, 8, -16, 1}, {-19, -2, 15, -9, 8}, {12, -12, 5, -19, -2, 15}, {2, 19, -5, 12, -12, 5, -19}, {-8, 9, -15, 2, 19, -5, 12, -12}, {-18, -1, 16, -8, 9, -15, 2, 19, -5}, {13, -11, 6, -18, -1, 16, -8, 9, -15, 2}, {3, 20, -4, 13, -11, 6, -18, -1, 16, -8, 9}, {-7, 10, -14, 3, 20, -4, 13, -11, 6, -18, -1, 16}, {-17, 0, 17, -7, 10, -14, 3, 20, -4, 13, -11, 6, -18}, {14, -10, 7, -17, 0, 17, -7, 10, -14, 3, 20, -4, 13, -11}, {4, -20, -3, 14, -10, 7, -17, 0, 17, -7, 10, -14, 3, 20, -4}})),
                 -177, "15 rows");
-        System.out.println("\n— Step 3 · Tabulation (bottom-up) —");
+        Check.section("Step 3 · Tabulation (bottom-up)");
         check(() -> s.minimumTotalTabulation(lists(new int[][] {{2}, {3, 4}, {6, 5, 7}, {4, 1, 8, 3}})), 11, "4 rows");
         check(() -> s.minimumTotalTabulation(lists(new int[][] {{-10}})), -10, "1 row");
         check(() -> s.minimumTotalTabulation(lists(new int[][] {{1}, {2, 3}})), 3, "2 rows: pick the smaller child");
@@ -101,7 +101,7 @@ public class Q4_Triangle {
         check(() -> s.minimumTotalTabulation(lists(new int[][] {{5}, {-4, 9}, {3, -8, 2}, {1, 6, -7, 4}})), -14, "mixed signs");
         check(() -> s.minimumTotalTabulation(lists(new int[][] {{-20}, {11, -13}, {1, 18, -6}, {-9, 8, -16, 1}, {-19, -2, 15, -9, 8}, {12, -12, 5, -19, -2, 15}, {2, 19, -5, 12, -12, 5, -19}, {-8, 9, -15, 2, 19, -5, 12, -12}, {-18, -1, 16, -8, 9, -15, 2, 19, -5}, {13, -11, 6, -18, -1, 16, -8, 9, -15, 2}, {3, 20, -4, 13, -11, 6, -18, -1, 16, -8, 9}, {-7, 10, -14, 3, 20, -4, 13, -11, 6, -18, -1, 16}, {-17, 0, 17, -7, 10, -14, 3, 20, -4, 13, -11, 6, -18}, {14, -10, 7, -17, 0, 17, -7, 10, -14, 3, 20, -4, 13, -11}, {4, -20, -3, 14, -10, 7, -17, 0, 17, -7, 10, -14, 3, 20, -4}})),
                 -177, "15 rows");
-        System.out.println("\n— Step 4 · Space optimization —");
+        Check.section("Step 4 · Space optimization");
         check(() -> s.minimumTotalSpaceOptimized(lists(new int[][] {{2}, {3, 4}, {6, 5, 7}, {4, 1, 8, 3}})), 11, "4 rows");
         check(() -> s.minimumTotalSpaceOptimized(lists(new int[][] {{-10}})), -10, "1 row");
         check(() -> s.minimumTotalSpaceOptimized(lists(new int[][] {{1}, {2, 3}})), 3, "2 rows: pick the smaller child");

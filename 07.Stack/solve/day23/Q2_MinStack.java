@@ -51,7 +51,7 @@ public class Q2_MinStack {
     // ---------------------------------------------------------- tests: click the green ▶ next to main
 
     public static void main(String[] args) {
-        System.out.println("\n— LeetCode example —");
+        Check.section("LeetCode example");
         {
             var st = new Q2_MinStack();
             st.push(-2);
@@ -62,14 +62,14 @@ public class Q2_MinStack {
             check(() -> st.top(), 0, "top() → 0");
             check(() -> st.getMin(), -2, "getMin() → -2");
         }
-        System.out.println("\n— single element —");
+        Check.section("single element");
         {
             var st = new Q2_MinStack();
             st.push(5);
             check(() -> st.top(), 5, "top() → 5");
             check(() -> st.getMin(), 5, "getMin() → 5");
         }
-        System.out.println("\n— duplicate minimums: popping one keeps the other —");
+        Check.section("duplicate minimums: popping one keeps the other");
         {
             var st = new Q2_MinStack();
             st.push(1);
@@ -81,7 +81,7 @@ public class Q2_MinStack {
             st.pop();
             check(() -> st.getMin(), 1, "getMin() → 1");
         }
-        System.out.println("\n— increasing pushes —");
+        Check.section("increasing pushes");
         {
             var st = new Q2_MinStack();
             st.push(1);
@@ -92,7 +92,7 @@ public class Q2_MinStack {
             check(() -> st.getMin(), 1, "getMin() → 1");
             check(() -> st.top(), 2, "top() → 2");
         }
-        System.out.println("\n— decreasing pushes —");
+        Check.section("decreasing pushes");
         {
             var st = new Q2_MinStack();
             st.push(3);
@@ -105,7 +105,7 @@ public class Q2_MinStack {
             check(() -> st.getMin(), 3, "getMin() → 3");
             check(() -> st.top(), 3, "top() → 3");
         }
-        System.out.println("\n— empty it and reuse it —");
+        Check.section("empty it and reuse it");
         {
             var st = new Q2_MinStack();
             st.push(7);
@@ -114,7 +114,7 @@ public class Q2_MinStack {
             check(() -> st.getMin(), 9, "getMin() → 9");
             check(() -> st.top(), 9, "top() → 9");
         }
-        System.out.println("\n— extreme values —");
+        Check.section("extreme values");
         {
             var st = new Q2_MinStack();
             st.push(2147483647);
@@ -125,7 +125,7 @@ public class Q2_MinStack {
             check(() -> st.getMin(), 2147483647, "getMin() → 2147483647");
             check(() -> st.top(), 2147483647, "top() → 2147483647");
         }
-        System.out.println("\n— mixed —");
+        Check.section("mixed");
         {
             var st = new Q2_MinStack();
             st.push(0);

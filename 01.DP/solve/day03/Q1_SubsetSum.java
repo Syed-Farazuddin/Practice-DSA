@@ -62,7 +62,7 @@ public class Q1_SubsetSum {
 
     public static void main(String[] args) {
         var s = new Q1_SubsetSum();
-        System.out.println("\n— Step 1 · Recursion —");
+        Check.section("Step 1 · Recursion");
         check(() -> s.isSubsetSumRecursive(new int[] {3, 34, 4, 12, 5, 2}, 9), true, "4 + 5 = 9");
         check(() -> s.isSubsetSumRecursive(new int[] {3, 34, 4, 12, 5, 2}, 30), false, "no subset makes 30");
         check(() -> s.isSubsetSumRecursive(new int[] {1, 2, 3}, 0), true, "empty subset makes 0");
@@ -76,7 +76,7 @@ public class Q1_SubsetSum {
         check(() -> s.isSubsetSumRecursive(new int[] {1, 1, 1, 1}, 3), true, "many ones");
         check(() -> s.isSubsetSumRecursive(new int[] {8, 7, 6, 5}, 4), false, "every number is bigger than target");
         check(() -> s.isSubsetSumRecursive(rand(20, 1, 200, 5), 777), true, "20 numbers, target 777");
-        System.out.println("\n— Step 2 · Memoization (top-down) —");
+        Check.section("Step 2 · Memoization (top-down)");
         check(() -> s.isSubsetSumMemo(new int[] {3, 34, 4, 12, 5, 2}, 9), true, "4 + 5 = 9");
         check(() -> s.isSubsetSumMemo(new int[] {3, 34, 4, 12, 5, 2}, 30), false, "no subset makes 30");
         check(() -> s.isSubsetSumMemo(new int[] {1, 2, 3}, 0), true, "empty subset makes 0");
@@ -92,7 +92,7 @@ public class Q1_SubsetSum {
         check(() -> s.isSubsetSumMemo(rand(20, 1, 200, 5), 777), true, "20 numbers, target 777");
         check(() -> s.isSubsetSumMemo(rand(200, 50, 200, 8), 9999), true, "200 numbers, target 9999");
         check(() -> s.isSubsetSumMemo(filled(200, 200), 10000), true, "200 copies of 200, target 10000");
-        System.out.println("\n— Step 3 · Tabulation (bottom-up) —");
+        Check.section("Step 3 · Tabulation (bottom-up)");
         check(() -> s.isSubsetSumTabulation(new int[] {3, 34, 4, 12, 5, 2}, 9), true, "4 + 5 = 9");
         check(() -> s.isSubsetSumTabulation(new int[] {3, 34, 4, 12, 5, 2}, 30), false, "no subset makes 30");
         check(() -> s.isSubsetSumTabulation(new int[] {1, 2, 3}, 0), true, "empty subset makes 0");
@@ -108,7 +108,7 @@ public class Q1_SubsetSum {
         check(() -> s.isSubsetSumTabulation(rand(20, 1, 200, 5), 777), true, "20 numbers, target 777");
         check(() -> s.isSubsetSumTabulation(rand(200, 50, 200, 8), 9999), true, "200 numbers, target 9999");
         check(() -> s.isSubsetSumTabulation(filled(200, 200), 10000), true, "200 copies of 200, target 10000");
-        System.out.println("\n— Step 4 · Space optimization —");
+        Check.section("Step 4 · Space optimization");
         check(() -> s.isSubsetSumSpaceOptimized(new int[] {3, 34, 4, 12, 5, 2}, 9), true, "4 + 5 = 9");
         check(() -> s.isSubsetSumSpaceOptimized(new int[] {3, 34, 4, 12, 5, 2}, 30), false, "no subset makes 30");
         check(() -> s.isSubsetSumSpaceOptimized(new int[] {1, 2, 3}, 0), true, "empty subset makes 0");

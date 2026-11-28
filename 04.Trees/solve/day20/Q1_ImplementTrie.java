@@ -46,7 +46,7 @@ public class Q1_ImplementTrie {
     // ---------------------------------------------------------- tests: click the green ▶ next to main
 
     public static void main(String[] args) {
-        System.out.println("\n— LeetCode example —");
+        Check.section("LeetCode example");
         {
             var trie = new Q1_ImplementTrie();
             trie.insert("apple");
@@ -56,13 +56,13 @@ public class Q1_ImplementTrie {
             trie.insert("app");
             check(() -> trie.search("app"), true, "search('app') → true");
         }
-        System.out.println("\n— empty trie —");
+        Check.section("empty trie");
         {
             var trie = new Q1_ImplementTrie();
             check(() -> trie.search("a"), false, "search('a') → false");
             check(() -> trie.startsWith("a"), false, "startsWith('a') → false");
         }
-        System.out.println("\n— prefix of a word is not a word —");
+        Check.section("prefix of a word is not a word");
         {
             var trie = new Q1_ImplementTrie();
             trie.insert("hello");
@@ -73,7 +73,7 @@ public class Q1_ImplementTrie {
             check(() -> trie.startsWith("hello"), true, "startsWith('hello') → true");
             check(() -> trie.startsWith("helloo"), false, "startsWith('helloo') → false");
         }
-        System.out.println("\n— single letters —");
+        Check.section("single letters");
         {
             var trie = new Q1_ImplementTrie();
             trie.insert("a");
@@ -82,7 +82,7 @@ public class Q1_ImplementTrie {
             check(() -> trie.search("b"), false, "search('b') → false");
             check(() -> trie.startsWith("b"), false, "startsWith('b') → false");
         }
-        System.out.println("\n— shared prefixes —");
+        Check.section("shared prefixes");
         {
             var trie = new Q1_ImplementTrie();
             trie.insert("car");
@@ -98,7 +98,7 @@ public class Q1_ImplementTrie {
             check(() -> trie.startsWith("cart"), false, "startsWith('cart') → false");
             check(() -> trie.startsWith("dog"), false, "startsWith('dog') → false");
         }
-        System.out.println("\n— inserting the same word twice —");
+        Check.section("inserting the same word twice");
         {
             var trie = new Q1_ImplementTrie();
             trie.insert("zz");
@@ -107,7 +107,7 @@ public class Q1_ImplementTrie {
             check(() -> trie.search("z"), false, "search('z') → false");
             check(() -> trie.startsWith("z"), true, "startsWith('z') → true");
         }
-        System.out.println("\n— longer word first, then its prefix —");
+        Check.section("longer word first, then its prefix");
         {
             var trie = new Q1_ImplementTrie();
             trie.insert("abcdef");

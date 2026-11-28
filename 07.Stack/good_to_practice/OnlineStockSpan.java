@@ -37,7 +37,7 @@ public class OnlineStockSpan {
     // ---------------------------------------------------------- tests: click the green ▶ next to main
 
     public static void main(String[] args) {
-        System.out.println("\n— LeetCode example —");
+        Check.section("LeetCode example");
         {
             var sp = new OnlineStockSpan();
             check(() -> sp.next(100), 1, "next(100) → 1");
@@ -48,12 +48,12 @@ public class OnlineStockSpan {
             check(() -> sp.next(75), 4, "next(75) → 4");
             check(() -> sp.next(85), 6, "next(85) → 6");
         }
-        System.out.println("\n— first day is always 1 —");
+        Check.section("first day is always 1");
         {
             var sp = new OnlineStockSpan();
             check(() -> sp.next(5), 1, "next(5) → 1");
         }
-        System.out.println("\n— rising prices: span grows —");
+        Check.section("rising prices: span grows");
         {
             var sp = new OnlineStockSpan();
             check(() -> sp.next(1), 1, "next(1) → 1");
@@ -62,7 +62,7 @@ public class OnlineStockSpan {
             check(() -> sp.next(4), 4, "next(4) → 4");
             check(() -> sp.next(5), 5, "next(5) → 5");
         }
-        System.out.println("\n— falling prices: always 1 —");
+        Check.section("falling prices: always 1");
         {
             var sp = new OnlineStockSpan();
             check(() -> sp.next(5), 1, "next(5) → 1");
@@ -71,7 +71,7 @@ public class OnlineStockSpan {
             check(() -> sp.next(2), 1, "next(2) → 1");
             check(() -> sp.next(1), 1, "next(1) → 1");
         }
-        System.out.println("\n— equal prices count (<=) —");
+        Check.section("equal prices count (<=)");
         {
             var sp = new OnlineStockSpan();
             check(() -> sp.next(7), 1, "next(7) → 1");
@@ -79,7 +79,7 @@ public class OnlineStockSpan {
             check(() -> sp.next(7), 3, "next(7) → 3");
             check(() -> sp.next(7), 4, "next(7) → 4");
         }
-        System.out.println("\n— dip then a new high —");
+        Check.section("dip then a new high");
         {
             var sp = new OnlineStockSpan();
             check(() -> sp.next(31), 1, "next(31) → 1");
@@ -91,7 +91,7 @@ public class OnlineStockSpan {
             check(() -> sp.next(30), 2, "next(30) → 2");
             check(() -> sp.next(100), 8, "next(100) → 8");
         }
-        System.out.println("\n— big values —");
+        Check.section("big values");
         {
             var sp = new OnlineStockSpan();
             check(() -> sp.next(100000), 1, "next(100000) → 1");

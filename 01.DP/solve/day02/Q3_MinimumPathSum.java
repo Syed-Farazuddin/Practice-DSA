@@ -62,7 +62,7 @@ public class Q3_MinimumPathSum {
 
     public static void main(String[] args) {
         var s = new Q3_MinimumPathSum();
-        System.out.println("\n— Step 1 · Recursion —");
+        Check.section("Step 1 · Recursion");
         check(() -> s.minPathSumRecursive(new int[][] {{1, 3, 1}, {1, 5, 1}, {4, 2, 1}}), 7, "3 x 3");
         check(() -> s.minPathSumRecursive(new int[][] {{1, 2, 3}, {4, 5, 6}}), 12, "2 x 3");
         check(() -> s.minPathSumRecursive(new int[][] {{5}}), 5, "1 x 1: just that cell");
@@ -77,7 +77,7 @@ public class Q3_MinimumPathSum {
         check(() -> s.minPathSumRecursive(new int[][] {{9, 1, 4, 8}, {6, 2, 7, 3}, {5, 3, 1, 9}}), 25, "3 x 4");
         check(() -> s.minPathSumRecursive(new int[][] {{200, 200, 200, 200}, {200, 200, 200, 200}, {200, 200, 200, 200}, {200, 200, 200, 200}}),
                 1400, "all max values");
-        System.out.println("\n— Step 2 · Memoization (top-down) —");
+        Check.section("Step 2 · Memoization (top-down)");
         check(() -> s.minPathSumMemo(new int[][] {{1, 3, 1}, {1, 5, 1}, {4, 2, 1}}), 7, "3 x 3");
         check(() -> s.minPathSumMemo(new int[][] {{1, 2, 3}, {4, 5, 6}}), 12, "2 x 3");
         check(() -> s.minPathSumMemo(new int[][] {{5}}), 5, "1 x 1: just that cell");
@@ -94,7 +94,7 @@ public class Q3_MinimumPathSum {
                 1400, "all max values");
         check(() -> s.minPathSumMemo(new int[][] {{0, 3, 6, 9, 2, 5, 8, 1, 4, 7, 0, 3, 6, 9}, {7, 0, 3, 6, 9, 2, 5, 8, 1, 4, 7, 0, 3, 6}, {4, 7, 0, 3, 6, 9, 2, 5, 8, 1, 4, 7, 0, 3}, {1, 4, 7, 0, 3, 6, 9, 2, 5, 8, 1, 4, 7, 0}, {8, 1, 4, 7, 0, 3, 6, 9, 2, 5, 8, 1, 4, 7}, {5, 8, 1, 4, 7, 0, 3, 6, 9, 2, 5, 8, 1, 4}, {2, 5, 8, 1, 4, 7, 0, 3, 6, 9, 2, 5, 8, 1}, {9, 2, 5, 8, 1, 4, 7, 0, 3, 6, 9, 2, 5, 8}, {6, 9, 2, 5, 8, 1, 4, 7, 0, 3, 6, 9, 2, 5}, {3, 6, 9, 2, 5, 8, 1, 4, 7, 0, 3, 6, 9, 2}, {0, 3, 6, 9, 2, 5, 8, 1, 4, 7, 0, 3, 6, 9}, {7, 0, 3, 6, 9, 2, 5, 8, 1, 4, 7, 0, 3, 6}, {4, 7, 0, 3, 6, 9, 2, 5, 8, 1, 4, 7, 0, 3}, {1, 4, 7, 0, 3, 6, 9, 2, 5, 8, 1, 4, 7, 0}}),
                 39, "14 x 14");
-        System.out.println("\n— Step 3 · Tabulation (bottom-up) —");
+        Check.section("Step 3 · Tabulation (bottom-up)");
         check(() -> s.minPathSumTabulation(new int[][] {{1, 3, 1}, {1, 5, 1}, {4, 2, 1}}), 7, "3 x 3");
         check(() -> s.minPathSumTabulation(new int[][] {{1, 2, 3}, {4, 5, 6}}), 12, "2 x 3");
         check(() -> s.minPathSumTabulation(new int[][] {{5}}), 5, "1 x 1: just that cell");
@@ -111,7 +111,7 @@ public class Q3_MinimumPathSum {
                 1400, "all max values");
         check(() -> s.minPathSumTabulation(new int[][] {{0, 3, 6, 9, 2, 5, 8, 1, 4, 7, 0, 3, 6, 9}, {7, 0, 3, 6, 9, 2, 5, 8, 1, 4, 7, 0, 3, 6}, {4, 7, 0, 3, 6, 9, 2, 5, 8, 1, 4, 7, 0, 3}, {1, 4, 7, 0, 3, 6, 9, 2, 5, 8, 1, 4, 7, 0}, {8, 1, 4, 7, 0, 3, 6, 9, 2, 5, 8, 1, 4, 7}, {5, 8, 1, 4, 7, 0, 3, 6, 9, 2, 5, 8, 1, 4}, {2, 5, 8, 1, 4, 7, 0, 3, 6, 9, 2, 5, 8, 1}, {9, 2, 5, 8, 1, 4, 7, 0, 3, 6, 9, 2, 5, 8}, {6, 9, 2, 5, 8, 1, 4, 7, 0, 3, 6, 9, 2, 5}, {3, 6, 9, 2, 5, 8, 1, 4, 7, 0, 3, 6, 9, 2}, {0, 3, 6, 9, 2, 5, 8, 1, 4, 7, 0, 3, 6, 9}, {7, 0, 3, 6, 9, 2, 5, 8, 1, 4, 7, 0, 3, 6}, {4, 7, 0, 3, 6, 9, 2, 5, 8, 1, 4, 7, 0, 3}, {1, 4, 7, 0, 3, 6, 9, 2, 5, 8, 1, 4, 7, 0}}),
                 39, "14 x 14");
-        System.out.println("\n— Step 4 · Space optimization —");
+        Check.section("Step 4 · Space optimization");
         check(() -> s.minPathSumSpaceOptimized(new int[][] {{1, 3, 1}, {1, 5, 1}, {4, 2, 1}}), 7, "3 x 3");
         check(() -> s.minPathSumSpaceOptimized(new int[][] {{1, 2, 3}, {4, 5, 6}}), 12, "2 x 3");
         check(() -> s.minPathSumSpaceOptimized(new int[][] {{5}}), 5, "1 x 1: just that cell");

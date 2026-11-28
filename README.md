@@ -54,18 +54,22 @@ Every question is a ready-to-run Java file: the problem, a link, a hint, an empt
 
 1. Open the file, e.g. `01.DP/solve/day01/Q1_ClimbingStairs.java`.
 2. Write your solution in the `TODO` method.
-3. Click the green ▶ next to `main`. Each example prints ✅ or ❌ with the expected and actual values:
+3. Click the green ▶ next to `main`. Each case prints a green `PASS` or a red `FAIL` with the expected and actual values,
+   and the summary at the end lists every failed case again:
 
 ```
-✅ n = 2
-❌ n = 5
-     expected: 8
-     got:      5
+PASS  n = 2
+FAIL  n = 5
+      expected: 8
+      got:      5
 
-💪 1/2 passed. Keep going.
+1 FAILED, 1/2 passed. Keep going.
+Failed cases:
+  FAIL  n = 5
 ```
 
-4. All green → `🎉 Solved!` → tick it off in `PLAN.md`.
+4. All green → `ALL PASSED ... Solved!` → tick it off in `PLAN.md`.
+   (Plain text on purpose: IntelliJ's console on Linux shows emoji as blanks. Set `NO_COLOR=1` to drop the colors.)
 
 **DP days 1-3 are special:** every question has four methods: `...Recursive`, `...Memo`, `...Tabulation`,
 `...SpaceOptimized`, each with its own tests. Solve all four in order. That drill is what makes DP easy.
@@ -109,20 +113,20 @@ Output:
 
 ```
 — climbStairsMemo —
-✅ case 1: (2)
-❌ case 2: (3)
+PASS  case 1: (2)
+FAIL  case 2: (3)
      expected: 3
      got:      2
 ...
 ─────────────────────────────────────────────────────
   method                      passed           time
 ─────────────────────────────────────────────────────
-  climbStairsRecursive        3/3       ✅      0.21 ms
-  climbStairsMemo             1/3       ❌      0.10 ms
-  climbStairsTabulation       3/3       ✅      0.08 ms
-  climbStairsSpaceOptimized   0/3       ❌      6.00 s
+  climbStairsRecursive        3/3       PASS    0.21 ms
+  climbStairsMemo             1/3       FAIL    0.10 ms
+  climbStairsTabulation       3/3       PASS    0.08 ms
+  climbStairsSpaceOptimized   0/3       FAIL    6.00 s
 ─────────────────────────────────────────────────────
-  💪 7/12 passed. Keep going.
+  5 failed, 7/12 passed. Keep going.
 ```
 
 | On a case | Meaning |

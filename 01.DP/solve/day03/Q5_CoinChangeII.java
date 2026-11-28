@@ -58,7 +58,7 @@ public class Q5_CoinChangeII {
 
     public static void main(String[] args) {
         var s = new Q5_CoinChangeII();
-        System.out.println("\n— Step 1 · Recursion —");
+        Check.section("Step 1 · Recursion");
         check(() -> s.changeRecursive(5, new int[] {1, 2, 5}), 4, "amount 5");
         check(() -> s.changeRecursive(3, new int[] {2}), 0, "amount 3 with only 2s");
         check(() -> s.changeRecursive(10, new int[] {10}), 1, "amount 10");
@@ -70,7 +70,7 @@ public class Q5_CoinChangeII {
         check(() -> s.changeRecursive(10, new int[] {5, 2, 3}), 4, "unsorted coins");
         check(() -> s.changeRecursive(100, new int[] {1, 5, 10, 25, 50}), 292, "make 100 cents");
         check(() -> s.changeRecursive(500, new int[] {3, 5, 7, 8, 9, 10, 11}), 35502874, "amount 500, 7 coins");
-        System.out.println("\n— Step 2 · Memoization (top-down) —");
+        Check.section("Step 2 · Memoization (top-down)");
         check(() -> s.changeMemo(5, new int[] {1, 2, 5}), 4, "amount 5");
         check(() -> s.changeMemo(3, new int[] {2}), 0, "amount 3 with only 2s");
         check(() -> s.changeMemo(10, new int[] {10}), 1, "amount 10");
@@ -83,7 +83,7 @@ public class Q5_CoinChangeII {
         check(() -> s.changeMemo(100, new int[] {1, 5, 10, 25, 50}), 292, "make 100 cents");
         check(() -> s.changeMemo(500, new int[] {3, 5, 7, 8, 9, 10, 11}), 35502874, "amount 500, 7 coins");
         check(() -> s.changeMemo(5000, new int[] {11, 24, 37, 50, 63, 76, 89, 102}), 992951208, "amount 5000 (needs DP)");
-        System.out.println("\n— Step 3 · Tabulation (bottom-up) —");
+        Check.section("Step 3 · Tabulation (bottom-up)");
         check(() -> s.changeTabulation(5, new int[] {1, 2, 5}), 4, "amount 5");
         check(() -> s.changeTabulation(3, new int[] {2}), 0, "amount 3 with only 2s");
         check(() -> s.changeTabulation(10, new int[] {10}), 1, "amount 10");
@@ -96,7 +96,7 @@ public class Q5_CoinChangeII {
         check(() -> s.changeTabulation(100, new int[] {1, 5, 10, 25, 50}), 292, "make 100 cents");
         check(() -> s.changeTabulation(500, new int[] {3, 5, 7, 8, 9, 10, 11}), 35502874, "amount 500, 7 coins");
         check(() -> s.changeTabulation(5000, new int[] {11, 24, 37, 50, 63, 76, 89, 102}), 992951208, "amount 5000 (needs DP)");
-        System.out.println("\n— Step 4 · Space optimization —");
+        Check.section("Step 4 · Space optimization");
         check(() -> s.changeSpaceOptimized(5, new int[] {1, 2, 5}), 4, "amount 5");
         check(() -> s.changeSpaceOptimized(3, new int[] {2}), 0, "amount 3 with only 2s");
         check(() -> s.changeSpaceOptimized(10, new int[] {10}), 1, "amount 10");

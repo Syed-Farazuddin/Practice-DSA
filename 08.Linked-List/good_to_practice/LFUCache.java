@@ -43,7 +43,7 @@ public class LFUCache {
     // ---------------------------------------------------------- tests: click the green ▶ next to main
 
     public static void main(String[] args) {
-        System.out.println("\n— LeetCode example —");
+        Check.section("LeetCode example");
         {
             var cache = new LFUCache(2);
             cache.put(1, 1);
@@ -57,7 +57,7 @@ public class LFUCache {
             check(() -> cache.get(3), 3, "get(3) → 3");
             check(() -> cache.get(4), 4, "get(4) → 4");
         }
-        System.out.println("\n— capacity 1 —");
+        Check.section("capacity 1");
         {
             var cache = new LFUCache(1);
             cache.put(1, 1);
@@ -66,12 +66,12 @@ public class LFUCache {
             check(() -> cache.get(1), -1, "get(1) → -1");
             check(() -> cache.get(2), 2, "get(2) → 2");
         }
-        System.out.println("\n— get on an empty cache —");
+        Check.section("get on an empty cache");
         {
             var cache = new LFUCache(2);
             check(() -> cache.get(1), -1, "get(1) → -1");
         }
-        System.out.println("\n— put on an existing key counts as a use —");
+        Check.section("put on an existing key counts as a use");
         {
             var cache = new LFUCache(2);
             cache.put(1, 1);
@@ -82,7 +82,7 @@ public class LFUCache {
             check(() -> cache.get(2), -1, "get(2) → -1");
             check(() -> cache.get(3), 3, "get(3) → 3");
         }
-        System.out.println("\n— frequency tie → evict the least recently used —");
+        Check.section("frequency tie → evict the least recently used");
         {
             var cache = new LFUCache(2);
             cache.put(1, 1);
@@ -94,7 +94,7 @@ public class LFUCache {
             check(() -> cache.get(2), 2, "get(2) → 2");
             check(() -> cache.get(3), 3, "get(3) → 3");
         }
-        System.out.println("\n— a new key starts at frequency 1 and is evicted first —");
+        Check.section("a new key starts at frequency 1 and is evicted first");
         {
             var cache = new LFUCache(2);
             cache.put(1, 1);
@@ -106,7 +106,7 @@ public class LFUCache {
             check(() -> cache.get(3), 3, "get(3) → 3");
             check(() -> cache.get(1), 1, "get(1) → 1");
         }
-        System.out.println("\n— longer sequence —");
+        Check.section("longer sequence");
         {
             var cache = new LFUCache(3);
             cache.put(2, 2);

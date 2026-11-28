@@ -42,7 +42,7 @@ public class DesignAddAndSearchWordsDataStructure {
     // ---------------------------------------------------------- tests: click the green ▶ next to main
 
     public static void main(String[] args) {
-        System.out.println("\n— LeetCode example —");
+        Check.section("LeetCode example");
         {
             var dict = new DesignAddAndSearchWordsDataStructure();
             dict.addWord("bad");
@@ -53,13 +53,13 @@ public class DesignAddAndSearchWordsDataStructure {
             check(() -> dict.search(".ad"), true, "search('.ad') → true");
             check(() -> dict.search("b.."), true, "search('b..') → true");
         }
-        System.out.println("\n— empty dictionary —");
+        Check.section("empty dictionary");
         {
             var dict = new DesignAddAndSearchWordsDataStructure();
             check(() -> dict.search("a"), false, "search('a') → false");
             check(() -> dict.search("."), false, "search('.') → false");
         }
-        System.out.println("\n— dots only —");
+        Check.section("dots only");
         {
             var dict = new DesignAddAndSearchWordsDataStructure();
             dict.addWord("ab");
@@ -67,7 +67,7 @@ public class DesignAddAndSearchWordsDataStructure {
             check(() -> dict.search("."), false, "search('.') → false");
             check(() -> dict.search("..."), false, "search('...') → false");
         }
-        System.out.println("\n— length must match —");
+        Check.section("length must match");
         {
             var dict = new DesignAddAndSearchWordsDataStructure();
             dict.addWord("abc");
@@ -77,7 +77,7 @@ public class DesignAddAndSearchWordsDataStructure {
             check(() -> dict.search(".bc"), true, "search('.bc') → true");
             check(() -> dict.search("a.c"), true, "search('a.c') → true");
         }
-        System.out.println("\n— dot in different positions with many words —");
+        Check.section("dot in different positions with many words");
         {
             var dict = new DesignAddAndSearchWordsDataStructure();
             dict.addWord("at");
@@ -94,7 +94,7 @@ public class DesignAddAndSearchWordsDataStructure {
             check(() -> dict.search("a.d"), true, "search('a.d') → true");
             check(() -> dict.search("."), false, "search('.') → false");
         }
-        System.out.println("\n— single letter words —");
+        Check.section("single letter words");
         {
             var dict = new DesignAddAndSearchWordsDataStructure();
             dict.addWord("a");

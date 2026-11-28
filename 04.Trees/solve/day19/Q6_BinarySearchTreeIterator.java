@@ -44,7 +44,7 @@ public class Q6_BinarySearchTreeIterator {
     // ---------------------------------------------------------- tests: click the green ▶ next to main
 
     public static void main(String[] args) {
-        System.out.println("\n— LeetCode example —");
+        Check.section("LeetCode example");
         {
             var it = new Q6_BinarySearchTreeIterator(TreeNode.of(7, 3, 15, null, null, 9, 20));
             check(() -> it.next(), 3, "next() → 3");
@@ -57,14 +57,14 @@ public class Q6_BinarySearchTreeIterator {
             check(() -> it.next(), 20, "next() → 20");
             check(() -> it.hasNext(), false, "hasNext() → false");
         }
-        System.out.println("\n— single node —");
+        Check.section("single node");
         {
             var it = new Q6_BinarySearchTreeIterator(TreeNode.of(1));
             check(() -> it.hasNext(), true, "hasNext() → true");
             check(() -> it.next(), 1, "next() → 1");
             check(() -> it.hasNext(), false, "hasNext() → false");
         }
-        System.out.println("\n— left chain 5-4-3-2-1 —");
+        Check.section("left chain 5-4-3-2-1");
         {
             var it = new Q6_BinarySearchTreeIterator(TreeNode.of(5, 4, null, 3, null, 2, null, 1));
             check(() -> it.next(), 1, "next() → 1");
@@ -74,7 +74,7 @@ public class Q6_BinarySearchTreeIterator {
             check(() -> it.next(), 5, "next() → 5");
             check(() -> it.hasNext(), false, "hasNext() → false");
         }
-        System.out.println("\n— right chain 1-2-3 —");
+        Check.section("right chain 1-2-3");
         {
             var it = new Q6_BinarySearchTreeIterator(TreeNode.of(1, null, 2, null, 3));
             check(() -> it.hasNext(), true, "hasNext() → true");
@@ -84,7 +84,7 @@ public class Q6_BinarySearchTreeIterator {
             check(() -> it.next(), 3, "next() → 3");
             check(() -> it.hasNext(), false, "hasNext() → false");
         }
-        System.out.println("\n— hasNext many times in a row does not advance —");
+        Check.section("hasNext many times in a row does not advance");
         {
             var it = new Q6_BinarySearchTreeIterator(TreeNode.of(2, 1, 3));
             check(() -> it.hasNext(), true, "hasNext() → true");
@@ -96,7 +96,7 @@ public class Q6_BinarySearchTreeIterator {
             check(() -> it.hasNext(), false, "hasNext() → false");
             check(() -> it.hasNext(), false, "hasNext() → false");
         }
-        System.out.println("\n— perfect BST of 7 —");
+        Check.section("perfect BST of 7");
         {
             var it = new Q6_BinarySearchTreeIterator(TreeNode.of(4, 2, 6, 1, 3, 5, 7));
             check(() -> it.next(), 1, "next() → 1");

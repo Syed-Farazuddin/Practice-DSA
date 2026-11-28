@@ -42,7 +42,7 @@ public class Q5_FindMedianFromDataStream {
     // ---------------------------------------------------------- tests: click the green ▶ next to main
 
     public static void main(String[] args) {
-        System.out.println("\n— LeetCode example —");
+        Check.section("LeetCode example");
         {
             var mf = new Q5_FindMedianFromDataStream();
             mf.addNum(1);
@@ -51,13 +51,13 @@ public class Q5_FindMedianFromDataStream {
             mf.addNum(3);
             checkClose(() -> mf.findMedian(), 2.0, "findMedian() → 2.0");
         }
-        System.out.println("\n— one number —");
+        Check.section("one number");
         {
             var mf = new Q5_FindMedianFromDataStream();
             mf.addNum(7);
             checkClose(() -> mf.findMedian(), 7.0, "findMedian() → 7.0");
         }
-        System.out.println("\n— negatives —");
+        Check.section("negatives");
         {
             var mf = new Q5_FindMedianFromDataStream();
             mf.addNum(-1);
@@ -71,7 +71,7 @@ public class Q5_FindMedianFromDataStream {
             mf.addNum(-5);
             checkClose(() -> mf.findMedian(), -3.0, "findMedian() → -3.0");
         }
-        System.out.println("\n— descending input —");
+        Check.section("descending input");
         {
             var mf = new Q5_FindMedianFromDataStream();
             mf.addNum(5);
@@ -83,7 +83,7 @@ public class Q5_FindMedianFromDataStream {
             mf.addNum(1);
             checkClose(() -> mf.findMedian(), 3.0, "findMedian() → 3.0");
         }
-        System.out.println("\n— duplicates —");
+        Check.section("duplicates");
         {
             var mf = new Q5_FindMedianFromDataStream();
             mf.addNum(2);
@@ -93,7 +93,7 @@ public class Q5_FindMedianFromDataStream {
             mf.addNum(3);
             checkClose(() -> mf.findMedian(), 2.0, "findMedian() → 2.0");
         }
-        System.out.println("\n— mixed order —");
+        Check.section("mixed order");
         {
             var mf = new Q5_FindMedianFromDataStream();
             mf.addNum(6);
@@ -119,7 +119,7 @@ public class Q5_FindMedianFromDataStream {
             mf.addNum(0);
             checkClose(() -> mf.findMedian(), 3.0, "findMedian() → 3.0");
         }
-        System.out.println("\n— extreme values (watch the average for overflow) —");
+        Check.section("extreme values (watch the average for overflow)");
         {
             var mf = new Q5_FindMedianFromDataStream();
             mf.addNum(100000);

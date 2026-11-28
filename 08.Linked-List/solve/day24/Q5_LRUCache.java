@@ -43,7 +43,7 @@ public class Q5_LRUCache {
     // ---------------------------------------------------------- tests: click the green ▶ next to main
 
     public static void main(String[] args) {
-        System.out.println("\n— LeetCode example —");
+        Check.section("LeetCode example");
         {
             var cache = new Q5_LRUCache(2);
             cache.put(1, 1);
@@ -56,7 +56,7 @@ public class Q5_LRUCache {
             check(() -> cache.get(3), 3, "get(3) → 3");
             check(() -> cache.get(4), 4, "get(4) → 4");
         }
-        System.out.println("\n— capacity 1 —");
+        Check.section("capacity 1");
         {
             var cache = new Q5_LRUCache(1);
             cache.put(2, 1);
@@ -65,12 +65,12 @@ public class Q5_LRUCache {
             check(() -> cache.get(2), -1, "get(2) → -1");
             check(() -> cache.get(3), 2, "get(3) → 2");
         }
-        System.out.println("\n— get on an empty cache —");
+        Check.section("get on an empty cache");
         {
             var cache = new Q5_LRUCache(3);
             check(() -> cache.get(1), -1, "get(1) → -1");
         }
-        System.out.println("\n— updating a key refreshes it and does not evict —");
+        Check.section("updating a key refreshes it and does not evict");
         {
             var cache = new Q5_LRUCache(2);
             cache.put(1, 1);
@@ -81,7 +81,7 @@ public class Q5_LRUCache {
             check(() -> cache.get(2), -1, "get(2) → -1");
             check(() -> cache.get(3), 3, "get(3) → 3");
         }
-        System.out.println("\n— get refreshes recency —");
+        Check.section("get refreshes recency");
         {
             var cache = new Q5_LRUCache(2);
             cache.put(2, 1);
@@ -91,7 +91,7 @@ public class Q5_LRUCache {
             check(() -> cache.get(1), -1, "get(1) → -1");
             check(() -> cache.get(2), 3, "get(2) → 3");
         }
-        System.out.println("\n— a miss does not change the order —");
+        Check.section("a miss does not change the order");
         {
             var cache = new Q5_LRUCache(2);
             cache.put(1, 1);
@@ -102,7 +102,7 @@ public class Q5_LRUCache {
             check(() -> cache.get(2), 2, "get(2) → 2");
             check(() -> cache.get(3), 3, "get(3) → 3");
         }
-        System.out.println("\n— value 0 is a real value, not 'missing' —");
+        Check.section("value 0 is a real value, not 'missing'");
         {
             var cache = new Q5_LRUCache(2);
             cache.put(1, 0);
@@ -110,7 +110,7 @@ public class Q5_LRUCache {
             cache.put(0, 5);
             check(() -> cache.get(0), 5, "get(0) → 5");
         }
-        System.out.println("\n— longer sequence —");
+        Check.section("longer sequence");
         {
             var cache = new Q5_LRUCache(3);
             cache.put(1, 1);

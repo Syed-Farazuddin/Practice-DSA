@@ -61,7 +61,7 @@ public class Q2_PartitionEqualSubsetSum {
 
     public static void main(String[] args) {
         var s = new Q2_PartitionEqualSubsetSum();
-        System.out.println("\n— Step 1 · Recursion —");
+        Check.section("Step 1 · Recursion");
         check(() -> s.canPartitionRecursive(new int[] {1, 5, 11, 5}), true, "[1,5,11,5]");
         check(() -> s.canPartitionRecursive(new int[] {1, 2, 3, 5}), false, "[1,2,3,5]");
         check(() -> s.canPartitionRecursive(new int[] {1}), false, "one number: can not split");
@@ -74,7 +74,7 @@ public class Q2_PartitionEqualSubsetSum {
         check(() -> s.canPartitionRecursive(new int[] {1, 2, 5}), false, "one number bigger than everything else combined");
         check(() -> s.canPartitionRecursive(new int[] {14, 9, 8, 4, 3, 2}), true, "[14,9,8,4,3,2] → 20 + 20");
         check(() -> s.canPartitionRecursive(rand(20, 1, 100, 13)), true, "20 random numbers");
-        System.out.println("\n— Step 2 · Memoization (top-down) —");
+        Check.section("Step 2 · Memoization (top-down)");
         check(() -> s.canPartitionMemo(new int[] {1, 5, 11, 5}), true, "[1,5,11,5]");
         check(() -> s.canPartitionMemo(new int[] {1, 2, 3, 5}), false, "[1,2,3,5]");
         check(() -> s.canPartitionMemo(new int[] {1}), false, "one number: can not split");
@@ -90,7 +90,7 @@ public class Q2_PartitionEqualSubsetSum {
         check(() -> s.canPartitionMemo(rand(200, 1, 100, 21)), true, "200 random numbers");
         check(() -> s.canPartitionMemo(new int[] {100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 99}),
                 false, "199 hundreds and a 99 (odd total)");
-        System.out.println("\n— Step 3 · Tabulation (bottom-up) —");
+        Check.section("Step 3 · Tabulation (bottom-up)");
         check(() -> s.canPartitionTabulation(new int[] {1, 5, 11, 5}), true, "[1,5,11,5]");
         check(() -> s.canPartitionTabulation(new int[] {1, 2, 3, 5}), false, "[1,2,3,5]");
         check(() -> s.canPartitionTabulation(new int[] {1}), false, "one number: can not split");
@@ -106,7 +106,7 @@ public class Q2_PartitionEqualSubsetSum {
         check(() -> s.canPartitionTabulation(rand(200, 1, 100, 21)), true, "200 random numbers");
         check(() -> s.canPartitionTabulation(new int[] {100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 99}),
                 false, "199 hundreds and a 99 (odd total)");
-        System.out.println("\n— Step 4 · Space optimization —");
+        Check.section("Step 4 · Space optimization");
         check(() -> s.canPartitionSpaceOptimized(new int[] {1, 5, 11, 5}), true, "[1,5,11,5]");
         check(() -> s.canPartitionSpaceOptimized(new int[] {1, 2, 3, 5}), false, "[1,2,3,5]");
         check(() -> s.canPartitionSpaceOptimized(new int[] {1}), false, "one number: can not split");
