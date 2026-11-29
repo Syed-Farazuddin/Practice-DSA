@@ -1,4 +1,4 @@
-# Interview Quick Sprint (7 days)
+ # Interview Quick Sprint (7 days)
 
 For an interview about a week away. It covers the topics first-round DSA interviews ask most, in that order: about 45 problems,
 all already in this repo. It flips `PLAN.md`, which goes hardest (DP) → easiest (arrays): good for 30 days, wrong for one week.
@@ -23,10 +23,10 @@ Tick each box when its file prints `ALL PASSED`.
 
 ## Day 1 · Arrays & hashing
 
-- [ ] [Two Sum](https://leetcode.com/problems/two-sum/) · 🟢 Easy · `10.Arrays-Hashing/solve/day26` Q1
-- [ ] [Group Anagrams](https://leetcode.com/problems/group-anagrams/) · 🟡 Medium · `10.Arrays-Hashing/solve/day26` Q3
-- [ ] [Product of Array Except Self](https://leetcode.com/problems/product-of-array-except-self/) · 🟡 Medium · `10.Arrays-Hashing/solve/day26` Q4
-- [ ] [Longest Consecutive Sequence](https://leetcode.com/problems/longest-consecutive-sequence/) · 🟡 Medium · `10.Arrays-Hashing/solve/day26` Q5
+- [x] [Two Sum](https://leetcode.com/problems/two-sum/) · 🟢 Easy · `10.Arrays-Hashing/solve/day26` Q1
+- [x] [Group Anagrams](https://leetcode.com/problems/group-anagrams/) · 🟡 Medium · `10.Arrays-Hashing/solve/day26` Q3
+- [x] [Product of Array Except Self](https://leetcode.com/problems/product-of-array-except-self/) · 🟡 Medium · `10.Arrays-Hashing/solve/day26` Q4
+- [x] [Longest Consecutive Sequence](https://leetcode.com/problems/longest-consecutive-sequence/) · 🟡 Medium · `10.Arrays-Hashing/solve/day26` Q5
 - [ ] [Subarray Sum Equals K](https://leetcode.com/problems/subarray-sum-equals-k/) · 🟡 Medium · `10.Arrays-Hashing/solve/day26` Q6
 - [ ] *If time:* [Single Number](https://leetcode.com/problems/single-number/) · 🟢 Easy · `10.Arrays-Hashing/solve/day26` Q2
 

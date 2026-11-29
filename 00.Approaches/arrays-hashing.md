@@ -39,12 +39,43 @@ Deep explanations: [`10.Arrays-Hashing/study/`](../10.Arrays-Hashing/study/).
 
 ## A-4 · Prefix / suffix passes
 
-**Spot it:** "for each i, combine everything except i" (product, max to the left and right).
+**Spot it:**
+- "for each `i`, combine everything **except** `i`" (product, sum, max of the others) and "no division allowed"
+- "for each `i`, what's the biggest / smallest / count **to its left** and **to its right**" (rain water, candy)
+- "many range-sum queries on an array that never changes" (prefix sums turn each query into O(1))
 
-**Idea:** one pass left-to-right, one right-to-left, combine.
+**Idea:** a prefix is "everything up to here", a suffix is "everything from here to the end". Compute both in one sweep each, then combine:
+- Left-to-right sweep: store what's to the left of `i`, then fold in `nums[i]`.
+- Right-to-left sweep: multiply or combine with what's to the right of `i`, then fold in `nums[i]`.
 
-**Used in:** [Product of Array Except Self](../10.Arrays-Hashing/solve/day26/Q4_ProductOfArrayExceptSelf.java) · [Trapping Rain Water](../07.Stack/solve/day23/Q5_TrappingRainWater.java) (array version)
-**Study:** `01-hashing-and-prefix-sums.md` · "Prefix sums"
+**Java skeleton** (product except self; the same shape works for max-left/max-right):
+
+```java
+int n = nums.length;
+int[] result = new int[n];
+int prefix = 1;
+for (int i = 0; i < n; i++) { result[i] = prefix; prefix *= nums[i]; }   // left side
+int suffix = 1;
+for (int i = n - 1; i >= 0; i--) { result[i] *= suffix; suffix *= nums[i]; } // right side
+return result;
+```
+
+**Variants by what you combine:**
+
+| Combine | Identity (start value) | Example problem |
+|---|---|---|
+| product | `1` | Product of Array Except Self |
+| sum | `0` | Running sum; prefix sums for range queries |
+| max / min | `Integer.MIN_VALUE` / `MAX_VALUE` | Trapping Rain Water (left max, right max) |
+| count | `0` | "how many earlier values are smaller" |
+
+**Pitfalls:**
+- **Don't use division** to get "everything except `i`". A zero breaks it, and an overflowing total breaks it even without a zero (see `Q4_ProductOfArrayExceptSelf.java`, `betterApproach`).
+- Start each running value at the identity (`1` for product, `0` for sum), so the first and last positions work without special cases.
+- The second pass must use the values from the first pass, so keep the result array separate or combine into it as shown.
+
+**Used in:** [Product of Array Except Self](../10.Arrays-Hashing/solve/day26/Q4_ProductOfArrayExceptSelf.java) (`betterApproach`) · [Trapping Rain Water](../07.Stack/solve/day23/Q5_TrappingRainWater.java) (the array version of the left-max / right-max idea)
+**Study:** `01-hashing-and-prefix-sums.md` · "Prefix sums" and "Prefix and suffix products"
 
 ---
 

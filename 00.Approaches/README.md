@@ -50,6 +50,8 @@ when you don't know the topic in advance.
 | Linked list: reverse, middle, cycle, nth from end | `L-1`, `L-3` | `L-4` to combine |
 | `O(1)` get/put with eviction | `L-5` | |
 | Values in `1..n`, `O(1)` space | `A-7` | `A-2` |
+| "For each `i`, combine everything **except** `i`" or "everything to the left / right of `i`" (no division) | `A-4` prefix / suffix passes | |
+| Many range-sum queries on a static array | `A-4` prefix sums | |
 
 ### "Find all" vs "count / best"
 

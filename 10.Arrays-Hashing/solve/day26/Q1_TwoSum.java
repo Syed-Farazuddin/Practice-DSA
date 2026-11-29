@@ -32,9 +32,47 @@ import static common.Check.*;
 public class Q1_TwoSum {
 
     public int[] twoSum(int[] nums, int target) {
-        // TODO
-        return new int[0];
+        return twoSumUsingHashmaps(nums,target);
     }
+
+    public int[] twoSumUsingSorting(int [] nums, int target){
+        Arrays.sort(nums);
+        int first = 0;
+        int last = nums.length - 1;
+
+        while(first <= last){
+            int sum = nums[first] + nums[last];
+            int mid = (first + last) / 2;
+            if(sum > target){
+                last = mid - 1;
+            }else if(sum < target){
+                first = mid + 1;
+            }else return new int[]{first,last};
+        }
+
+        return new int[]{-1,-1};
+    }
+
+    public int[] twoSumUsingHashmaps(int [] nums, int target){
+        HashMap<Integer,Integer> map = new HashMap<>(nums.length + 1);
+        for(int i = 0 ; i < nums.length; i++) {
+            map.put(nums[i], i);
+        }
+
+        for (int i = 0 ;i < nums.length; i++) {
+            int num = nums[i];
+            int curr = target - num;
+            if (map.containsKey(curr)) {
+                int val = map.get(curr);
+                if(val == i) continue;
+                int[] result = new int[]{val, i};
+                Arrays.sort(result);
+                return result;
+            }
+        }
+
+        return new int[]{-1,-1};
+     }
 
     // ---------------------------------------------------------- tests: click the green ▶ next to main
 

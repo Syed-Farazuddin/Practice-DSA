@@ -27,7 +27,19 @@ public class Q2_SingleNumber {
 
     public int singleNumber(int[] nums) {
         // TODO
-        return 0;
+
+        HashMap<Integer, Integer> map = new HashMap<>(nums.length);
+
+        for (int num : nums) {
+            map.put(num, map.getOrDefault(num, 0) + 1);
+        }
+
+        for (int num : nums) {
+            int val = map.get(num);
+            if(val == 1) return num;
+        }
+
+        return -1;
     }
 
     // ---------------------------------------------------------- tests: click the green ▶ next to main
