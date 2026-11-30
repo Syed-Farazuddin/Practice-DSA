@@ -280,12 +280,12 @@ Study first: [`10.Arrays-Hashing/study/`](10.Arrays-Hashing/study/) · Extra: [`
 
 ### Day 26 · Arrays, hashing & bits  ·  [`10.Arrays-Hashing/solve/day26`](10.Arrays-Hashing/solve/day26/README.md)
 
-- [ ] Q1 · [Two Sum](https://leetcode.com/problems/two-sum/) · 🟢 Easy
-- [ ] Q2 · [Single Number](https://leetcode.com/problems/single-number/) · 🟢 Easy
-- [ ] Q3 · [Group Anagrams](https://leetcode.com/problems/group-anagrams/) · 🟡 Medium
-- [ ] Q4 · [Product of Array Except Self](https://leetcode.com/problems/product-of-array-except-self/) · 🟡 Medium
-- [ ] Q5 · [Longest Consecutive Sequence](https://leetcode.com/problems/longest-consecutive-sequence/) · 🟡 Medium
-- [ ] Q6 · [Subarray Sum Equals K](https://leetcode.com/problems/subarray-sum-equals-k/) · 🟡 Medium
+- [x] Q1 · [Two Sum](https://leetcode.com/problems/two-sum/) · 🟢 Easy
+- [x] Q2 · [Single Number](https://leetcode.com/problems/single-number/) · 🟢 Easy
+- [x] Q3 · [Group Anagrams](https://leetcode.com/problems/group-anagrams/) · 🟡 Medium
+- [x] Q4 · [Product of Array Except Self](https://leetcode.com/problems/product-of-array-except-self/) · 🟡 Medium
+- [x] Q5 · [Longest Consecutive Sequence](https://leetcode.com/problems/longest-consecutive-sequence/) · 🟡 Medium
+- [x] Q6 · [Subarray Sum Equals K](https://leetcode.com/problems/subarray-sum-equals-k/) · 🟡 Medium
 
 
 ## 11.Mock-Interviews

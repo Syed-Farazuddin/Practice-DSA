@@ -27,7 +27,7 @@ Tick each box when its file prints `ALL PASSED`.
 - [x] [Group Anagrams](https://leetcode.com/problems/group-anagrams/) · 🟡 Medium · `10.Arrays-Hashing/solve/day26` Q3
 - [x] [Product of Array Except Self](https://leetcode.com/problems/product-of-array-except-self/) · 🟡 Medium · `10.Arrays-Hashing/solve/day26` Q4
 - [x] [Longest Consecutive Sequence](https://leetcode.com/problems/longest-consecutive-sequence/) · 🟡 Medium · `10.Arrays-Hashing/solve/day26` Q5
-- [ ] [Subarray Sum Equals K](https://leetcode.com/problems/subarray-sum-equals-k/) · 🟡 Medium · `10.Arrays-Hashing/solve/day26` Q6
+- [x] [Subarray Sum Equals K](https://leetcode.com/problems/subarray-sum-equals-k/) · 🟡 Medium · `10.Arrays-Hashing/solve/day26` Q6
 - [ ] *If time:* [Single Number](https://leetcode.com/problems/single-number/) · 🟢 Easy · `10.Arrays-Hashing/solve/day26` Q2
 
 ## Day 2 · Two pointers & sliding window
