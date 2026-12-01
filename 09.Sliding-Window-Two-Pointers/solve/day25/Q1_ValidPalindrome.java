@@ -1,8 +1,5 @@
 package solve.day25;
 
-import common.*;
-import java.util.*;
-
 import static common.Check.*;
 
 /*
@@ -35,9 +32,54 @@ import static common.Check.*;
  */
 public class Q1_ValidPalindrome {
 
+    // true for anything that is NOT a lowercase letter or a digit (spaces, punctuation, ...)
+    public boolean isSkippable(char ch)
+    {
+        return !((ch >= 'a' && ch <= 'z') || (ch >= '0' && ch <= '9'));
+    }
     public boolean isPalindrome(String s) {
-        // TODO
-        return false;
+        String str = s.toLowerCase();
+        int ptr1 = 0, ptr2 = s.length() - 1;
+         while (ptr1 <= ptr2) {
+            char ch1=  str.charAt(ptr1);
+            char ch2 = str.charAt(ptr2);
+            // if characters come between this range
+            if(isSkippable(ch1) && isSkippable(ch2)){
+                ptr1++;
+                ptr2--;
+            }
+            else if(isSkippable(ch1)){
+                ptr1++;
+            }
+            else if(isSkippable(ch2)){
+                ptr2--;
+            }
+            else if(ch1 != ch2){
+                return false;
+            }else{
+                ptr1++; ptr2--;
+            }
+
+
+        }
+
+        return true;
+    }
+
+    // Better approach: no lowercased copy of the string, compare in place.
+    // Character.isLetterOrDigit + Character.toLowerCase handle the cleanup per character.
+    public boolean betterApproach(String s) {
+        int l = 0, r = s.length() - 1;
+        while (l < r) {
+            while (l < r && !Character.isLetterOrDigit(s.charAt(l))) l++;
+            while (l < r && !Character.isLetterOrDigit(s.charAt(r))) r--;
+            if (Character.toLowerCase(s.charAt(l)) != Character.toLowerCase(s.charAt(r))) {
+                return false;
+            }
+            l++;
+            r--;
+        }
+        return true;
     }
 
     // ---------------------------------------------------------- tests: click the green ▶ next to main
@@ -58,6 +100,12 @@ public class Q1_ValidPalindrome {
         check(() -> s.isPalindrome("No 'x' in Nixon"), true, "No x in Nixon");
         check(() -> s.isPalindrome("ab".repeat(100000)), false, "200000 characters, not a palindrome");
         check(() -> s.isPalindrome("a".repeat(100000) + "b" + "a".repeat(99999)), false, "200000 characters, off by one");
+        check(() -> s.betterApproach("A man, a plan, a canal: Panama"), true, "betterApproach: Panama");
+        check(() -> s.betterApproach("race a car"), false, "betterApproach: race a car");
+        check(() -> s.betterApproach(" "), true, "betterApproach: blank");
+        check(() -> s.betterApproach("0P"), false, "betterApproach: digits count");
+        check(() -> s.betterApproach("12321"), true, "betterApproach: digits palindrome");
+        check(() -> s.betterApproach("No 'x' in Nixon"), true, "betterApproach: No x in Nixon");
         summary();
     }
 }
