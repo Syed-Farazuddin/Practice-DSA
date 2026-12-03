@@ -30,9 +30,19 @@ import static common.Check.*;
  */
 public class Q4_LongestSubstringWithoutRepeatingCharacters {
 
-    public int lengthOfLongestSubstring(String s) {
-        // TODO
-        return 0;
+    public int lengthOfLongestSubstring(String str) {
+        int best = 0;
+        HashSet<Character> set = new HashSet<>();
+        for (int r = 0, l = 0; r < str.length(); r++) {
+            while (set.contains(str.charAt(r))) {
+                set.remove(str.charAt(l));
+                l++;
+            }
+            set.add(str.charAt(r));
+
+            best = Math.max(best, r - l + 1);
+        }
+        return best;
     }
 
     // ---------------------------------------------------------- tests: click the green ▶ next to main

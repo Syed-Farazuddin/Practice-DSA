@@ -29,7 +29,18 @@ import static common.Check.*;
 public class Q2_TwoSumIIInputArrayIsSorted {
 
     public int[] twoSum(int[] numbers, int target) {
-        // TODO
+        int ptr1 = 0, ptr2 = numbers.length - 1;
+        while(ptr1 < ptr2){
+            int sum = numbers[ptr1] + numbers[ptr2];
+
+            if(sum == target)  {
+                return new int[]{ptr1+1, ptr2+1};
+            }else if(sum > target){
+                ptr2--;
+            }else{
+                ptr1++;
+            }
+        }
         return new int[0];
     }
 

@@ -32,8 +32,8 @@ Tick each box when its file prints `ALL PASSED`.
 
 ## Day 2 · Two pointers & sliding window
 
-- [ ] [Valid Palindrome](https://leetcode.com/problems/valid-palindrome/) · 🟢 Easy · `09.Sliding-Window-Two-Pointers/solve/day25` Q1
-- [ ] [Two Sum II - Input Array Is Sorted](https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/) · 🟡 Medium · `09.Sliding-Window-Two-Pointers/solve/day25` Q2
+- [x] [Valid Palindrome](https://leetcode.com/problems/valid-palindrome/) · 🟢 Easy · `09.Sliding-Window-Two-Pointers/solve/day25` Q1
+- [x] [Two Sum II - Input Array Is Sorted](https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/) · 🟡 Medium · `09.Sliding-Window-Two-Pointers/solve/day25` Q2
 - [ ] [3Sum](https://leetcode.com/problems/3sum/) · 🟡 Medium · `09.Sliding-Window-Two-Pointers/solve/day25` Q3
 - [ ] [Longest Substring Without Repeating Characters](https://leetcode.com/problems/longest-substring-without-repeating-characters/) · 🟡 Medium · `09.Sliding-Window-Two-Pointers/solve/day25` Q4
 - [ ] [Longest Repeating Character Replacement](https://leetcode.com/problems/longest-repeating-character-replacement/) · 🟡 Medium · `09.Sliding-Window-Two-Pointers/solve/day25` Q5

@@ -33,8 +33,22 @@ import static common.Check.*;
 public class Q5_LongestRepeatingCharacterReplacement {
 
     public int characterReplacement(String s, int k) {
-        // TODO
-        return 0;
+        int[] freq = new int[26];     // letter counts inside the window [l, r]
+        int maxCount = 0;             // highest frequency ever seen in any window (never decreases)
+        int best = 0;
+        for (int l = 0, r = 0; r < s.length(); r++) {
+            maxCount = Math.max(maxCount, ++freq[s.charAt(r) - 'A']);
+
+            // Window is invalid if more than k letters must be replaced. Shrink by one, not to a
+            // fresh maximum: the window size stays the same, so we never need the exact current max.
+            if (r - l + 1 - maxCount > k) {
+                freq[s.charAt(l) - 'A']--;
+                l++;
+            }
+
+            best = Math.max(best, r - l + 1);
+        }
+        return best;
     }
 
     // ---------------------------------------------------------- tests: click the green ▶ next to main

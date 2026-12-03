@@ -25,9 +25,52 @@ import static common.Check.*;
  */
 public class Q3_ThreeSum {
 
-    public List<List<Integer>> threeSum(int[] nums) {
-        // TODO
-        return new ArrayList<>();
+    public List<List<Integer>> threeSum(int[] arr) {
+        List<List<Integer>> list = new ArrayList<>();
+        int target = 0;
+        Arrays.sort(arr);
+        System.out.println(Arrays.toString(arr));
+
+
+        for(int i = 0 ; i  < arr.length ; i++){
+            if (i > 0 && arr[i] == arr[i - 1]) {
+                continue;
+            }
+
+            int first = arr[i];
+            int ptr1 = i+1;
+            int ptr2 = arr.length - 1;
+
+            while(ptr1 < ptr2){
+                int second = arr[ptr1];
+                int third =arr[ptr2];
+                int sum = first + second + third;
+
+                if(sum == target){
+                    List<Integer> ls = new ArrayList<Integer>();
+                    ls.add(first);ls.add(second);ls.add(third);
+                    list.add(ls);
+                    ptr1++;ptr2--;
+
+                    // Skip duplicate second elements
+                    while (ptr1 < ptr2 && arr[ptr1] == arr[ptr1 - 1]) {
+                        ptr1++;
+                    }
+
+                    // Skip duplicate third elements
+                    while (ptr1 < ptr2 && arr[ptr2] == arr[ptr2 + 1]) {
+                        ptr2--;
+                    }
+
+                }
+                else if( sum < target){
+                    ptr1++;
+                }else {
+                    ptr2--;
+                }
+            }
+        }
+        return list;
     }
 
     // ---------------------------------------------------------- tests: click the green ▶ next to main
