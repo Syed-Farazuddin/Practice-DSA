@@ -32,8 +32,30 @@ import static common.Check.*;
 public class Q6_MinimumWindowSubstring {
 
     public String minWindow(String s, String t) {
-        // TODO
-        return "";
+        int[] need = new int[128];
+        for(char ch : t.toCharArray()){
+            need[ch]++;
+        }
+        int missing = t.length(), bestL = 0, best = Integer.MAX_VALUE;
+
+        for(int r = 0, l = 0; r < s.length(); r++){
+            char curr = s.charAt(r);
+            if(need[curr]-- > 0){
+                missing--;
+            }
+
+            while(missing == 0){
+                if(r-l + 1 < best){
+                    bestL = l;
+                    best = r-l+1;
+                }
+                if(++need[s.charAt(l)] > 0 ){
+                    missing++;
+                }
+                l++;
+            }
+        }
+        return best == Integer.MAX_VALUE ? "" : s.substring(bestL, bestL + best);
     }
 
     // ---------------------------------------------------------- tests: click the green ▶ next to main
