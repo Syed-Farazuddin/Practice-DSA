@@ -31,7 +31,19 @@ import static common.Check.*;
 public class Q1_BinarySearch {
 
     public int search(int[] nums, int target) {
-        // TODO
+        int low = 0, high = nums.length - 1;
+
+        while(low <= high){
+            int mid = (low + high + 1) / 2;
+
+            if(nums[mid] == target){
+                return mid;
+            }else if(nums[mid] > target){
+                high= mid - 1;
+            }else {
+                low = mid + 1;
+            }
+        }
         return -1;
     }
 

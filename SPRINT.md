@@ -34,10 +34,10 @@ Tick each box when its file prints `ALL PASSED`.
 
 - [x] [Valid Palindrome](https://leetcode.com/problems/valid-palindrome/) · 🟢 Easy · `09.Sliding-Window-Two-Pointers/solve/day25` Q1
 - [x] [Two Sum II - Input Array Is Sorted](https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/) · 🟡 Medium · `09.Sliding-Window-Two-Pointers/solve/day25` Q2
-- [ ] [3Sum](https://leetcode.com/problems/3sum/) · 🟡 Medium · `09.Sliding-Window-Two-Pointers/solve/day25` Q3
-- [ ] [Longest Substring Without Repeating Characters](https://leetcode.com/problems/longest-substring-without-repeating-characters/) · 🟡 Medium · `09.Sliding-Window-Two-Pointers/solve/day25` Q4
-- [ ] [Longest Repeating Character Replacement](https://leetcode.com/problems/longest-repeating-character-replacement/) · 🟡 Medium · `09.Sliding-Window-Two-Pointers/solve/day25` Q5
-- [ ] *If time:* [Minimum Window Substring](https://leetcode.com/problems/minimum-window-substring/) · 🔴 Hard · `09.Sliding-Window-Two-Pointers/solve/day25` Q6
+- [x] [3Sum](https://leetcode.com/problems/3sum/) · 🟡 Medium · `09.Sliding-Window-Two-Pointers/solve/day25` Q3
+- [x] [Longest Substring Without Repeating Characters](https://leetcode.com/problems/longest-substring-without-repeating-characters/) · 🟡 Medium · `09.Sliding-Window-Two-Pointers/solve/day25` Q4
+- [x] [Longest Repeating Character Replacement](https://leetcode.com/problems/longest-repeating-character-replacement/) · 🟡 Medium · `09.Sliding-Window-Two-Pointers/solve/day25` Q5
+- [x] *If time:* [Minimum Window Substring](https://leetcode.com/problems/minimum-window-substring/) · 🔴 Hard · `09.Sliding-Window-Two-Pointers/solve/day25` Q6
 
 ## Day 3 · Binary search & stack
 
