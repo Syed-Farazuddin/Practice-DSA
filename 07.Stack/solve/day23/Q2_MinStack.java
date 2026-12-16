@@ -26,26 +26,32 @@ import static common.Check.*;
  */
 public class Q2_MinStack {
 
+    private Stack<Integer> stack;
+    private Stack<Integer> minStack;
     public Q2_MinStack() {
         // TODO
+        stack = new Stack<>();
+        minStack = new Stack<>();
     }
 
     public void push(int val) {
-        // TODO
+        stack.push(val);
+        if(minStack.isEmpty() || minStack.peek() >= val){
+            minStack.push(val);
+        }
     }
 
     public void pop() {
-        // TODO
+        int top = stack.pop();
+        if(!minStack.isEmpty() && minStack.peek() == top) minStack.pop();
     }
 
     public int top() {
-        // TODO
-        return 0;
+        return stack.peek();
     }
 
     public int getMin() {
-        // TODO
-        return 0;
+        return minStack.peek();
     }
 
     // ---------------------------------------------------------- tests: click the green ▶ next to main
