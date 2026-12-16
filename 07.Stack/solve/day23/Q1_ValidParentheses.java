@@ -30,8 +30,18 @@ import static common.Check.*;
 public class Q1_ValidParentheses {
 
     public boolean isValid(String s) {
-        // TODO
-        return false;
+        Stack<Character> stack = new Stack<>();
+
+        for(char ch : s.toCharArray()){
+            if(ch == '(' || ch == '{' || ch == '[') {
+                stack.push(ch);
+            }else {
+                if(stack.isEmpty()) return false;
+                char top = stack.pop();
+                if((top == '(' && ch != ')') || (top == '{' && ch != '}') || (top == '[' && ch != ']')) return false;
+            }
+        }
+        return stack.isEmpty();
     }
 
     // ---------------------------------------------------------- tests: click the green ▶ next to main

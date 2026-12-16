@@ -27,7 +27,19 @@ import static common.Check.*;
 public class Q3_SearchInRotatedSortedArray {
 
     public int search(int[] nums, int target) {
-        // TODO
+        int low = 0, high = nums.length - 1;
+
+        while (low <= high) {
+            int mid = (low + high) >>> 1;
+            if (nums[mid] == target) return mid;
+            if (nums[low] <= nums[mid]) {                       // left half [low..mid] is sorted
+                if (nums[low] <= target && target < nums[mid]) high = mid - 1;
+                else low = mid + 1;
+            } else {                                            // right half [mid..high] is sorted
+                if (nums[mid] < target && target <= nums[high]) low = mid + 1;
+                else high = mid - 1;
+            }
+        }
         return -1;
     }
 
