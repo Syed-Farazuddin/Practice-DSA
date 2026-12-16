@@ -41,19 +41,19 @@ Tick each box when its file prints `ALL PASSED`.
 
 ## Day 3 · Binary search & stack
 
-- [ ] [Binary Search](https://leetcode.com/problems/binary-search/) · 🟢 Easy · `06.Binary-Search/solve/day22` Q1
-- [ ] [Find First and Last Position of Element in Sorted Array](https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/) · 🟡 Medium · `06.Binary-Search/solve/day22` Q2
-- [ ] [Search in Rotated Sorted Array](https://leetcode.com/problems/search-in-rotated-sorted-array/) · 🟡 Medium · `06.Binary-Search/solve/day22` Q3
-- [ ] [Koko Eating Bananas](https://leetcode.com/problems/koko-eating-bananas/) · 🟡 Medium · `06.Binary-Search/solve/day22` Q4
-- [ ] [Valid Parentheses](https://leetcode.com/problems/valid-parentheses/) · 🟢 Easy · `07.Stack/solve/day23` Q1
-- [ ] [Min Stack](https://leetcode.com/problems/min-stack/) · 🟡 Medium · `07.Stack/solve/day23` Q2
-- [ ] [Daily Temperatures](https://leetcode.com/problems/daily-temperatures/) · 🟡 Medium · `07.Stack/solve/day23` Q3
+- [x] [Binary Search](https://leetcode.com/problems/binary-search/) · 🟢 Easy · `06.Binary-Search/solve/day22` Q1
+- [x] [Find First and Last Position of Element in Sorted Array](https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/) · 🟡 Medium · `06.Binary-Search/solve/day22` Q2
+- [x] [Search in Rotated Sorted Array](https://leetcode.com/problems/search-in-rotated-sorted-array/) · 🟡 Medium · `06.Binary-Search/solve/day22` Q3
+- [x] [Koko Eating Bananas](https://leetcode.com/problems/koko-eating-bananas/) · 🟡 Medium · `06.Binary-Search/solve/day22` Q4
+- [x] [Valid Parentheses](https://leetcode.com/problems/valid-parentheses/) · 🟢 Easy · `07.Stack/solve/day23` Q1
+- [x] [Min Stack](https://leetcode.com/problems/min-stack/) · 🟡 Medium · `07.Stack/solve/day23` Q2
+- [ ] [Daily Temperatur32es](https://leetcode.com/problems/daily-temperatures/) · 🟡 Medium · `07.Stack/solve/day23` Q3
 - [ ] *If time:* [Trapping Rain Water](https://leetcode.com/problems/trapping-rain-water/) · 🔴 Hard · `07.Stack/solve/day23` Q5
 
 ## Day 4 · Linked lists & heaps/intervals
 
-- [ ] [Reverse Linked List](https://leetcode.com/problems/reverse-linked-list/) · 🟢 Easy · `08.Linked-List/solve/day24` Q1
-- [ ] [Merge Two Sorted Lists](https://leetcode.com/problems/merge-two-sorted-lists/) · 🟢 Easy · `08.Linked-List/solve/day24` Q2
+- [x] [Reverse Linked List](https://leetcode.com/problems/reverse-linked-list/) · 🟢 Easy · `08.Linked-List/solve/day24` Q1
+- [x] [Merge Two Sorted Lists](https://leetcode.com/problems/merge-two-sorted-lists/) · 🟢 Easy · `08.Linked-List/solve/day24` Q2
 - [ ] [Linked List Cycle II](https://leetcode.com/problems/linked-list-cycle-ii/) · 🟡 Medium · `08.Linked-List/solve/day24` Q3
 - [ ] [Reorder List](https://leetcode.com/problems/reorder-list/) · 🟡 Medium · `08.Linked-List/solve/day24` Q4
 - [ ] [LRU Cache](https://leetcode.com/problems/lru-cache/) · 🟡 Medium · `08.Linked-List/solve/day24` Q5
