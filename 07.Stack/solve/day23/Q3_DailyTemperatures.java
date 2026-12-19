@@ -26,8 +26,18 @@ import static common.Check.*;
 public class Q3_DailyTemperatures {
 
     public int[] dailyTemperatures(int[] temperatures) {
-        // TODO
-        return new int[0];
+        Stack<Integer> st = new Stack<Integer>();
+        int [] ans = new int[temperatures.length];
+
+        for(int i = 0 ; i < temperatures.length; i++){
+            while(!st.isEmpty() && temperatures[st.peek()] < temperatures[i]){
+                int j = st.pop();
+                ans[j] = i - j;
+            }
+            st.push(i);
+        }
+
+        return ans;
     }
 
     // ---------------------------------------------------------- tests: click the green ▶ next to main

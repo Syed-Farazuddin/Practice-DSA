@@ -47,7 +47,7 @@ Tick each box when its file prints `ALL PASSED`.
 - [x] [Koko Eating Bananas](https://leetcode.com/problems/koko-eating-bananas/) · 🟡 Medium · `06.Binary-Search/solve/day22` Q4
 - [x] [Valid Parentheses](https://leetcode.com/problems/valid-parentheses/) · 🟢 Easy · `07.Stack/solve/day23` Q1
 - [x] [Min Stack](https://leetcode.com/problems/min-stack/) · 🟡 Medium · `07.Stack/solve/day23` Q2
-- [ ] [Daily Temperatur32es](https://leetcode.com/problems/daily-temperatures/) · 🟡 Medium · `07.Stack/solve/day23` Q3
+- [x] [Daily Temperatur32es](https://leetcode.com/problems/daily-temperatures/) · 🟡 Medium · `07.Stack/solve/day23` Q3
 - [ ] *If time:* [Trapping Rain Water](https://leetcode.com/problems/trapping-rain-water/) · 🔴 Hard · `07.Stack/solve/day23` Q5
 
 ## Day 4 · Linked lists & heaps/intervals
