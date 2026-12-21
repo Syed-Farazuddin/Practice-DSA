@@ -35,14 +35,43 @@ public class Q1_UniquePaths {
 
     // Step 1 · Recursion: Brute force. Write the base case first, then try every choice.
     public int uniquePathsRecursive(int m, int n) {
-        // TODO
-        return 0;
-    }
+
+       return recursiveSol(m - 1,n - 1);
+     }
+
+     public int recursiveSol(int m , int n){
+         if(m == 0 && n == 0)
+             return 1;
+
+         if(m < 0 || n < 0) return 0;
+
+         int right = recursiveSol(m - 1, n);
+         int down = recursiveSol(m, n - 1);
+
+         return right + down;
+     }
+
+     private int memoizedHelper(int m, int n , int[][] dp){
+         if(m == 0 && n == 0)
+             return 1;
+         if(m < 0 || n < 0) return 0;
+         if(dp[m][n] != -1) return dp[m][n];
+
+         int right = memoizedHelper(m - 1, n,dp);
+         int down = memoizedHelper(m, n - 1,dp);
+
+         return dp[m][n] = right + down;
+     }
 
     // Step 2 · Memoization (top-down): Same recursion + a dp array (or map) so each state is solved once.
     public int uniquePathsMemo(int m, int n) {
-        // TODO
-        return 0;
+        int [][] dp = new int[m+1][n+1];
+
+        for(int [] x : dp){
+            Arrays.fill(x,-1);
+        }
+
+        return memoizedHelper(m-1,n-1,dp);
     }
 
     // Step 3 · Tabulation (bottom-up): Loops instead of recursion. Base cases become the starting values.

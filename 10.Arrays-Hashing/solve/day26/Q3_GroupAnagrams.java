@@ -65,10 +65,8 @@ public class Q3_GroupAnagrams {
         for (String s : strs) {
             int[] count = new int[26];
             for (char c : s.toCharArray()) count[c - 'a']++;
-            System.out.println(Arrays.toString(count));
             StringBuilder key = new StringBuilder();
             for (int n : count) key.append(n).append('#');
-            System.out.println(key);
             groups.computeIfAbsent(key.toString(), k -> new ArrayList<>()).add(s);
         }
         return new ArrayList<>(groups.values());

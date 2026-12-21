@@ -65,9 +65,7 @@ public class Q1_TwoSum {
             if (map.containsKey(curr)) {
                 int val = map.get(curr);
                 if(val == i) continue;
-                int[] result = new int[]{val, i};
-                Arrays.sort(result);
-                return result;
+                return new int[]{val, i};
             }
         }
 

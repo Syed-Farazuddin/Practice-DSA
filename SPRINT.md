@@ -54,7 +54,7 @@ Tick each box when its file prints `ALL PASSED`.
 
 - [x] [Reverse Linked List](https://leetcode.com/problems/reverse-linked-list/) · 🟢 Easy · `08.Linked-List/solve/day24` Q1
 - [x] [Merge Two Sorted Lists](https://leetcode.com/problems/merge-two-sorted-lists/) · 🟢 Easy · `08.Linked-List/solve/day24` Q2
-- [ ] [Linked List Cycle II](https://leetcode.com/problems/linked-list-cycle-ii/) · 🟡 Medium · `08.Linked-List/solve/day24` Q3
+- [x] [Linked List Cycle II](https://leetcode.com/problems/linked-list-cycle-ii/) · 🟡 Medium · `08.Linked-List/solve/day24` Q3
 - [ ] [Reorder List](https://leetcode.com/problems/reorder-list/) · 🟡 Medium · `08.Linked-List/solve/day24` Q4
 - [ ] [LRU Cache](https://leetcode.com/problems/lru-cache/) · 🟡 Medium · `08.Linked-List/solve/day24` Q5
 - [ ] [Kth Largest Element in an Array](https://leetcode.com/problems/kth-largest-element-in-an-array/) · 🟡 Medium · `05.Heaps-Intervals/solve/day21` Q2

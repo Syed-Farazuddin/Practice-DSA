@@ -33,9 +33,17 @@ public class Q4_Triangle {
     // Step 1 · Recursion: Brute force. Write the base case first, then try every choice.
     public int minimumTotalRecursive(List<List<Integer>> triangle) {
         // TODO
-        return 0;
+        return helper(triangle,0,0 );
     }
 
+    private int helper(List<List<Integer>> triangle, int row, int col) {
+        if (row == triangle.size() - 1) return triangle.get(row).get(col);  // bottom row
+
+        int down      = helper(triangle, row + 1, col);
+        int downRight = helper(triangle, row + 1, col + 1);
+
+        return triangle.get(row).get(col) + Math.min(down, downRight);
+    }
     // Step 2 · Memoization (top-down): Same recursion + a dp array (or map) so each state is solved once.
     public int minimumTotalMemo(List<List<Integer>> triangle) {
         // TODO

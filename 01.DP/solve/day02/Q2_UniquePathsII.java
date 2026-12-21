@@ -25,18 +25,49 @@ import static common.Check.*;
  *
  * Hint (only after 25 min stuck): An obstacle cell has 0 ways.
  */
-public class Q2_UniquePathsII {
+public class  Q2_UniquePathsII {
 
     // Step 1 · Recursion: Brute force. Write the base case first, then try every choice.
     public int uniquePathsWithObstaclesRecursive(int[][] grid) {
-        // TODO
-        return 0;
+        int m = grid.length;
+        int n = 0;
+        if(m != 0) n = grid[0].length;
+
+        return helper(grid,m-1,n-1);
+    }
+
+    public int helper(int [][] grid, int i , int j){
+       if(i < 0 || j < 0) return 0;
+       if(grid[i][j] == 1) return 0;
+       if(i == 0 && j == 0) return 1;
+
+       int left = helper(grid, i -1 ,j);
+       int down = helper(grid, i , j - 1);
+
+       return left + down;
+    }
+
+    public int memoizedHelper(int [][] grid, int i , int j, int [][] dp){
+        if(i < 0 || j < 0) return 0;
+        if(grid[i][j] == 1) return dp[i][j] = 0;
+        if(i == 0 && j == 0) return 1;
+
+        int left = memoizedHelper(grid, i -1 ,j,dp);
+        int down = memoizedHelper(grid, i , j - 1,dp);
+
+        return dp[i][j] = left + down;
     }
 
     // Step 2 · Memoization (top-down): Same recursion + a dp array (or map) so each state is solved once.
     public int uniquePathsWithObstaclesMemo(int[][] grid) {
-        // TODO
-        return 0;
+        int m = grid.length;
+        int n = 0;
+        if(m != 0) n = grid[0].length;
+        int [][] dp = new int[m][n];
+
+        for(int [] a : dp) Arrays.fill(a,-1);
+
+        return memoizedHelper(grid ,m -1 ,n -1,dp);
     }
 
     // Step 3 · Tabulation (bottom-up): Loops instead of recursion. Base cases become the starting values.

@@ -36,14 +36,43 @@ public class Q3_MinimumPathSum {
 
     // Step 1 · Recursion: Brute force. Write the base case first, then try every choice.
     public int minPathSumRecursive(int[][] grid) {
-        // TODO
-        return 0;
+        int m = grid.length;
+        int n = 0;
+        if(m != 0) n = grid[0].length;
+
+        return helper(grid,m-1,n-1);
     }
+
+    public int helper(int [][] grid, int i , int j){
+        if (i < 0 || j < 0) return Integer.MAX_VALUE;   // out of grid: never pick this
+        if(i == 0 && j == 0) return grid[i][j];
+
+        int left =  helper(grid, i -1 ,j);
+        int down =  helper(grid, i , j - 1);
+
+        return grid[i][j] +Math.min(left , down);
+    }
+
+    public int recursionHelper(int [][] grid, int i , int j , int [][] dp){
+        if (i < 0 || j < 0) return Integer.MAX_VALUE;   // out of grid: never pick this
+        if(i == 0 && j == 0) return grid[i][j];
+        if(dp[i][j] != -1) return dp[i][j];
+
+        int left =  recursionHelper(grid, i -1 ,j,dp);
+        int down =  recursionHelper(grid, i , j - 1,dp);
+
+        return dp[i][j] = grid[i][j] +Math.min(left , down);
+    }
+
 
     // Step 2 · Memoization (top-down): Same recursion + a dp array (or map) so each state is solved once.
     public int minPathSumMemo(int[][] grid) {
-        // TODO
-        return 0;
+        int m = grid.length;
+        int n = grid.length > 0 ? grid[0].length : 0;
+        int [][] dp = new int[m][n];
+
+        for(int [] d : dp) Arrays.fill(d,-1);
+        return recursionHelper(grid, m - 1, n - 1, dp);
     }
 
     // Step 3 · Tabulation (bottom-up): Loops instead of recursion. Base cases become the starting values.

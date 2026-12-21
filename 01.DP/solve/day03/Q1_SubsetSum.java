@@ -36,8 +36,18 @@ public class Q1_SubsetSum {
 
     // Step 1 · Recursion: Brute force. Write the base case first, then try every choice.
     public boolean isSubsetSumRecursive(int[] arr, int target) {
-        // TODO
-        return false;
+        return helper(arr,arr.length - 1,target);
+    }
+
+    public boolean helper(int [] arr, int idx, int target){
+        if(target == 0) return true;
+        if(idx == 0) return target == arr[0];
+
+        boolean notPick = helper(arr,idx - 1, target);
+        boolean pick = false;
+        if(arr[idx] <= target) pick = helper(arr,idx - 1, target - arr[idx]);
+
+        return pick ||notPick;
     }
 
     // Step 2 · Memoization (top-down): Same recursion + a dp array (or map) so each state is solved once.
