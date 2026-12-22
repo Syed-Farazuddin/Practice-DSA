@@ -39,11 +39,9 @@ public class Q2_PartitionEqualSubsetSum {
         for(int x : nums) sum += x;
 
         if(sum % 2 != 0) return false;
-        int [][] dp = new int[nums.length][sum];
         int target = sum / 2;
 
-        for(int []x : dp) Arrays.fill(x,-1);
-        return  memoizedHelper(nums,target, nums.length - 1,dp);
+        return helper(nums, target, nums.length - 1);
     }
 
     public boolean helper(int [] nums, int target, int i){
@@ -77,8 +75,15 @@ public class Q2_PartitionEqualSubsetSum {
 
     // Step 2 · Memoization (top-down): Same recursion + a dp array (or map) so each state is solved once.
     public boolean canPartitionMemo(int[] nums) {
-        // TODO
-        return false;
+        int sum = 0;
+        for(int x : nums) sum += x;
+
+        if(sum % 2 != 0) return false;
+        int target = sum / 2;
+
+        int [][] dp = new int[nums.length][target + 1];
+        for(int []x : dp) Arrays.fill(x,-1);
+        return memoizedHelper(nums, target, nums.length - 1, dp);
     }
 
     // Step 3 · Tabulation (bottom-up): Loops instead of recursion. Base cases become the starting values.
