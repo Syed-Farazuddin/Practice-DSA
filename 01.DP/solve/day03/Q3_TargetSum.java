@@ -32,8 +32,16 @@ public class Q3_TargetSum {
 
     // Step 1 · Recursion: Brute force. Write the base case first, then try every choice.
     public int findTargetSumWaysRecursive(int[] nums, int target) {
-        // TODO
-        return 0;
+        return helper(nums.length - 1, nums, target);
+    }
+
+    public int helper(int idx, int[] nums, int target) {
+        if (idx < 0) return target == 0 ? 1 : 0;
+
+        int plus = helper(idx - 1, nums, target - nums[idx]);
+        int minus = helper(idx - 1, nums, target + nums[idx]);
+
+        return plus + minus;
     }
 
     // Step 2 · Memoization (top-down): Same recursion + a dp array (or map) so each state is solved once.
