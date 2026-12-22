@@ -52,8 +52,27 @@ public class Q1_SubsetSum {
 
     // Step 2 · Memoization (top-down): Same recursion + a dp array (or map) so each state is solved once.
     public boolean isSubsetSumMemo(int[] arr, int target) {
-        // TODO
-        return false;
+
+        int sum = 0;
+        for(int x : arr) sum += x;
+        if(target > sum) return false;
+        int [][] dp = new int[arr.length][sum + 1];
+        for(int [] x : dp){
+            Arrays.fill(x,-1);
+        }
+        return memoizedHelper(arr,arr.length - 1, target, dp);
+    }
+
+    public boolean memoizedHelper(int [] arr, int idx, int target, int [][] dp){
+        if(target == 0) return true;
+        if(idx == 0) return target == arr[0];
+        if(dp[idx][target] != -1) return dp[idx][target] == 1;
+
+        boolean notPick = memoizedHelper(arr,idx - 1, target,dp);
+        boolean pick = false;
+        if(arr[idx] <= target) pick = memoizedHelper(arr,idx - 1, target - arr[idx], dp);
+        dp[idx][target] = (pick ||notPick) ? 1 : 0;
+        return pick ||notPick;
     }
 
     // Step 3 · Tabulation (bottom-up): Loops instead of recursion. Base cases become the starting values.

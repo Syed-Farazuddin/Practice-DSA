@@ -44,12 +44,12 @@ Study first: [`01.DP/study/`](01.DP/study/) · Extra: [`good_to_practice/`](01.D
 - [x] Q1 · [Unique Paths](https://leetcode.com/problems/unique-paths/) · 🟡 Medium
 - [x] Q2 · [Unique Paths II](https://leetcode.com/problems/unique-paths-ii/) · 🟡 Medium
 - [x] Q3 · [Minimum Path Sum](https://leetcode.com/problems/minimum-path-sum/) · 🟡 Medium
-- [ ] Q4 · [Triangle](https://leetcode.com/problems/triangle/) · 🟡 Medium
+- [x] Q4 · [Triangle](https://leetcode.com/problems/triangle/) · 🟡 Medium
 - [ ] Q5 · [Minimum Falling Path Sum](https://leetcode.com/problems/minimum-falling-path-sum/) · 🟡 Medium
 
 ### Day 3 · Subsequences & knapsack  ·  [`01.DP/solve/day03`](01.DP/solve/day03/README.md)
 
-- [ ] Q1 · [Subset Sum](https://www.geeksforgeeks.org/problems/subset-sum-problem-1611555638/1) · 🟡 Medium
+- [x] Q1 · [Subset Sum](https://www.geeksforgeeks.org/problems/subset-sum-problem-1611555638/1) · 🟡 Medium
 - [ ] Q2 · [Partition Equal Subset Sum](https://leetcode.com/problems/partition-equal-subset-sum/) · 🟡 Medium
 - [ ] Q3 · [Target Sum](https://leetcode.com/problems/target-sum/) · 🟡 Medium
 - [ ] Q4 · [Coin Change](https://leetcode.com/problems/coin-change/) · 🟡 Medium
