@@ -35,8 +35,44 @@ public class Q2_PartitionEqualSubsetSum {
 
     // Step 1 · Recursion: Brute force. Write the base case first, then try every choice.
     public boolean canPartitionRecursive(int[] nums) {
-        // TODO
-        return false;
+        int sum = 0;
+        for(int x : nums) sum += x;
+
+        if(sum % 2 != 0) return false;
+        int [][] dp = new int[nums.length][sum];
+        int target = sum / 2;
+
+        for(int []x : dp) Arrays.fill(x,-1);
+        return  memoizedHelper(nums,target, nums.length - 1,dp);
+    }
+
+    public boolean helper(int [] nums, int target, int i){
+        if(target == 0) return true;
+        if(i == 0) return nums[i] == target;
+        if(i < 0) return false;
+
+        boolean notPick = helper(nums,target, i - 1);
+        boolean pick = false;
+        if(nums[i] <= target) {
+            pick =  helper(nums,target - nums[i], i - 1);
+        }
+        return pick || notPick;
+    }
+
+    public boolean memoizedHelper(int [] nums, int target, int i,int [][] dp){
+        if(target == 0) return true;
+        if(i == 0) return nums[i] == target;
+        if(i < 0) return false;
+        if(dp[i][target] != -1) return dp[i][target] == 1;
+
+        boolean notPick = memoizedHelper(nums,target, i - 1,dp);
+        boolean pick = false;
+        if(nums[i] <= target) {
+            pick =  memoizedHelper(nums,target - nums[i], i - 1,dp);
+        }
+        boolean result = (pick || notPick);
+        dp[i][target] = result ? 1 : 0;
+        return result;
     }
 
     // Step 2 · Memoization (top-down): Same recursion + a dp array (or map) so each state is solved once.
